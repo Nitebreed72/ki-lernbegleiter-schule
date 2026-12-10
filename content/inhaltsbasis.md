@@ -41,9 +41,10 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 5. Ministerium für Schule und Bildung NRW: „Umgang mit textgenerierenden KI-Anwendungen: Ein Handlungsleitfaden“, 23.02.2023. https://www.schulministerium.nrw/textgenerierende-ki
 6. Kalai, A. u. a. (OpenAI): „Why Language Models Hallucinate“, September 2025.
 7. Kunsturhebergesetz (KUG), § 22: Bildnisse dürfen nur mit Einwilligung der abgebildeten Person verbreitet werden.
-8. Strafgesetzbuch (StGB), § 201a (Verletzung des höchstpersönlichen Lebensbereichs durch Bildaufnahmen) und § 184b (Verbreitung kinderpornografischer Inhalte, erfasst auch wirklichkeitsnahe künstlich erzeugte Darstellungen). **Rechtliche Formulierung vor Freigabe prüfen.**
-9. Nummer gegen Kummer: Kinder- und Jugendtelefon 116 111, kostenlos. Elterntelefon 0800 111 0 550. **Nummern vor Freigabe auf nummergegenkummer.de prüfen.**
-10. TelefonSeelsorge: 0800 111 0 111 und 0800 111 0 222, kostenlos, rund um die Uhr. **Vor Freigabe auf telefonseelsorge.de prüfen.**
+8. Strafgesetzbuch (StGB), geltendes Recht: § 201a (Verletzung des höchstpersönlichen Lebensbereichs und von Persönlichkeitsrechten durch Bildaufnahmen) und § 184b (kinderpornografische Inhalte, erfasst auch wirklichkeitsnahe Darstellungen). Geplant: Gesetzentwurf der Bundesregierung „zur Stärkung des zivilrechtlichen und strafrechtlichen Schutzes vor digitaler Gewalt“, BT-Drucksache 21/9650 vom 09.12.2026, mit § 184k StGB-E (sexualisierte Bildinhalte einschließlich computergenerierter, bis zu zwei Jahre oder Geldstrafe) und § 201b StGB-E (ansehensschädigende täuschende Inhalte, bis zu zwei Jahre oder Geldstrafe). Noch nicht in Kraft, laut Bundesjustizministerium frühestens Mitte 2027. https://dserver.bundestag.de/btd/21/096/2109650.pdf
+9. Nummer gegen Kummer: Kinder- und Jugendtelefon 116 111, kostenlos und anonym, montags bis samstags 14 bis 20 Uhr, Beratung auch per Chat und Mail. Elterntelefon 0800 111 0 550, werktags. Quelle: Familienportal des Bundesfamilienministeriums und gesund.bund.de, abgerufen 10.12.2026. https://familienportal.de/familienportal/lebenslagen/krise-und-konflikt/krisetelefone-anlaufstellen
+10. TelefonSeelsorge: 0800 111 0 111 und 0800 111 0 222, kostenlos, rund um die Uhr. Quelle wie 9.
+12. Kultusministerkonferenz: „Handlungsempfehlung für die Bildungsverwaltung zum Umgang mit Künstlicher Intelligenz in schulischen Bildungsprozessen“, 10.10.2024. Ein neuerer NRW-Leitfaden als Quelle 5 war am 10.12.2026 nicht auffindbar; Quelle 5 gilt laut Ministerium als regelmäßig zu aktualisieren.
 11. Dakan, R.; Feller, J.; Anthropic: „The AI Fluency Framework“, 2025, Lizenz CC BY-NC-SA 4.0. Nur die vier Kompetenzen als Gliederungsidee, alle Texte in eigenen Worten.
 
 ## 3. Block 0: Wo stehe ich
@@ -226,8 +227,8 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 - Stimmklone: Kurze Tonaufnahmen, etwa aus Videos in sozialen Netzwerken, reichen, um eine Stimme nachzumachen. Betrüger rufen damit an und geben sich als Familienmitglied in Not aus. (Fakt)
 - Schutz: Ein Familien-Codewort vereinbaren. Bei Geldforderungen auflegen und selbst unter der bekannten Nummer zurückrufen. (Einschätzung)
 - Phishing mit KI: Betrugsnachrichten sind fehlerfrei und persönlich. Rechtschreibfehler sind kein verlässliches Warnzeichen mehr. Warnzeichen sind Zeitdruck, ungewöhnliche Bitten, Links und Anhänge. (Einschätzung)
-- Deepfakes von Mitschülern: Gefälschte Nacktbilder oder bloßstellende Bilder von anderen zu erzeugen oder zu verbreiten, ist kein Spaß, sondern kann strafbar sein, auch für Jugendliche. Bei sexualisierten Darstellungen Minderjähriger auch, wenn sie künstlich erzeugt sind. (Fakt, Q8, rechtliche Formulierung vor Freigabe prüfen)
-- Wenn du betroffen bist: nicht weiterleiten, Beweise sichern (Screenshot mit Datum), Eltern oder eine Vertrauensperson einbeziehen, der Plattform melden. Hilfe: Nummer gegen Kummer 116 111. (Einschätzung, Q9)
+- Deepfakes von Mitschülern: Gefälschte Nacktbilder oder bloßstellende Bilder von anderen zu erzeugen oder zu verbreiten, ist kein Spaß, sondern kann schon heute strafbar sein, auch für Jugendliche ab 14. Sexualisierte Darstellungen Minderjähriger sind auch dann strafbar, wenn sie künstlich erzeugt und wirklichkeitsnah sind. Ein Gesetz mit eigenen Straftatbeständen für Deepfakes ist im Bundestag. (Fakt, Q8)
+- Wenn du betroffen bist: nicht weiterleiten, Beweise sichern (Screenshot mit Datum), Eltern oder eine Vertrauensperson einbeziehen, der Plattform melden. Hilfe: Nummer gegen Kummer 116 111. (Einschätzung; Nummer: Fakt, Q9)
 
 **Merksätze:**
 1. Erst prüfen, dann teilen.
@@ -254,7 +255,7 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 - Was du einem Companion erzählst, sind oft sehr persönliche Daten. Sie liegen beim Anbieter. (Fakt, Block 5)
 - Warnzeichen für zu viel: Gespräche mit Menschen werden weniger, Schlaf leidet, man fühlt sich schlecht ohne die App, man versteckt die Nutzung. (Einschätzung)
 - KI kann beim Sortieren von Gedanken helfen, ersetzt aber keine Freunde, Familie oder Fachleute. Bei echten Sorgen: mit Menschen reden. (Einschätzung)
-- Hilfe rund um die Uhr: Nummer gegen Kummer 116 111 (Kinder- und Jugendtelefon), TelefonSeelsorge 0800 111 0 111 oder 0800 111 0 222, kostenlos und anonym. (Fakt, Q9, Q10)
+- Hilfe: Nummer gegen Kummer 116 111 (Kinder- und Jugendtelefon, montags bis samstags 14 bis 20 Uhr, auch Chat), TelefonSeelsorge 0800 111 0 111 oder 0800 111 0 222 (rund um die Uhr). Beide kostenlos und anonym. In akuter Gefahr: 112. (Fakt, Q9, Q10)
 
 **Merksätze:**
 1. Ein Chatbot hört zu, aber er hört dich nicht.
@@ -315,6 +316,6 @@ Werden nach Freigabe der Fragen erstellt, Format wie in der Vorgängerversion: F
 1. Titel der App (Vorschlag in Abschnitt 0).
 2. Humor und Mottos: Die Vorgängerversion hatte Trennfolien mit eigenen Mottos. Sollen die Blöcke neue Mottos bekommen (z. B. rheinisch, da NRW) oder keine?
 3. Bilingual: Sollen Fachbegriffe zusätzlich auf Englisch erscheinen (Glossar) oder einzelne Blöcke auf Englisch? Derzeit nicht vorgesehen.
-4. Rechtliche Formulierungen in Block 6 (Q8) und Hilfenummern (Q9, Q10) prüfen.
+4. Rechtliche Formulierungen in Block 6 (Q8) und Hilfenummern (Q9, Q10) am 10.12.2026 online geprüft. Vor Veröffentlichung erneut prüfen; § 184k und § 201b nach Inkrafttreten einarbeiten.
 5. Lernfolien: Für das Selbstlernen schlage ich je Block ein kurzes Foliendokument zum Durchklicken (8 bis 10 Folien) und ein Elternhandout (eine Seite) vor, statt Vortragsfolien.
 6. Werkzeug 11.5 behalten oder weglassen.
