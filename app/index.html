@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI Lernapp</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="sprunglink" href="#inhalt" id="sprunglink">Zum Inhalt springen</a>
+<header class="titelleiste">
+  <a class="marke" href="#/"><span class="marke-zeichen" aria-hidden="true">KI</span><span class="marke-text">Lernapp</span></a>
+  <nav class="hauptnavigation" aria-label="Hauptnavigation">
+    <ul>
+      <li><a href="#/">Lernpfad</a></li>
+      <li><a href="#/baukasten">Frage-Baukasten</a></li>
+      <li><a href="#/werkzeuge">Werkzeuge</a></li>
+      <li><a href="#/glossar">Glossar</a></li>
+      <li><a href="#/eltern">Für Eltern</a></li>
+      <li><a href="#/ueber">Über</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="inhalt" tabindex="-1">
+  <noscript><p>Diese App braucht JavaScript. Sie lädt nichts aus dem Internet und sendet keine Daten.</p></noscript>
+</main>
+<footer class="fusszeile">
+  <p id="ki-kurzvermerk"></p>
+  <p>Läuft offline. Sendet nichts. Dein Fortschritt bleibt in diesem Browser.</p>
+</footer>
+<script src="daten/inhalt.js"></script>
+<script src="js/platzhalter-logik.js"></script>
+<script src="js/antwortpruefung.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,17 +1,19 @@
-# Inhaltsbasis KI-Lernbegleiter Schule (Entwurf v0.1)
+# Inhaltsbasis KI Lernapp (v0.2)
 
 Einzige fachliche Quelle für App, Lernfolien und Elternhandout. Was hier nicht steht, kommt nicht in die App. Fakten, Einschätzungen und Annahmen bleiben so gekennzeichnet, wie sie hier stehen.
 
-**Status:** Entwurf vom 10.12.2026, nicht freigegeben. Fachliche und pädagogische Gegenlese durch die Eltern (Auftraggeber 10.12.2026). Offene Punkte stehen in Abschnitt 13.
+**Status:** v0.2 vom 10.12.2026. Themen 0 bis 7 vom Auftraggeber freigegeben, ebenso Titel, neue Mottos, englische Fachbegriffe und Lernfolien mit Elternhandout (10.12.2026). Fachliche und pädagogische Gegenlese durch die Eltern steht aus.
 
 ## 0. Rahmen
 
-- **Arbeitstitel:** „KI-Lernbegleiter: schlau fragen, selbst denken“ (Vorschlag, offen).
+- **Titel:** „KI Lernapp“ (Auftraggeber 10.12.2026).
 - **Zielgruppe:** Schülerinnen und Schüler ab 15 Jahren, Gymnasium in NRW (auch bilingual). Fachbegriffe werden beim ersten Auftreten erklärt.
-- **Einsatz:** Selbstlernen zu Hause. Eltern begleiten und unterstützen. Jeder Block endet mit einem Elternhinweis: worum es ging und welche Frage sich für ein Gespräch eignet.
+- **Einsatz:** Einzelplatz: ein Rechner, direkt startbar ohne Installation und ohne Netz. Selbstlernen zu Hause. Eltern begleiten und unterstützen. Jeder Block endet mit einem Elternhinweis: worum es ging und welche Frage sich für ein Gespräch eignet.
 - **Format:** Block 0 zur Selbsteinschätzung, danach sieben Themen à etwa 20 bis 30 Minuten. Block 1 zuerst, die übrigen in beliebiger Reihenfolge.
 - **Werkzeugneutral:** Die App empfiehlt keinen bestimmten KI-Dienst. Sie spricht von „dem KI-Werkzeug, das du nutzen darfst“: von der Schule freigegeben oder mit Zustimmung der Eltern. Begründung in Block 5 und Abschnitt 1.
 - **Keine Inhalte aus anderen Projekten:** Keine Inhalte, Beispiele, Mottos oder Unterlagen aus anderen Projekten des Auftraggebers.
+- **Englisch:** Jeder Block nennt seine Fachbegriffe auf Deutsch und Englisch (Zeile „Fachbegriffe“). Die App sammelt sie in einem Glossar.
+- **Mottos:** Jeder Block hat ein eigenes Motto (Zeile „Motto“), trocken, nie in der Sachaussage selbst.
 - **Ton:** klar, ernst in der Sache, trocken-humorvoll, nie herablassend. Humor nie auf Kosten von Personen und nie in der Sachaussage selbst. Kein Jugendsprech-Imitat.
 - **Datenschutz der App:** läuft offline, sendet nichts, speichert Fortschritt nur im Browser. Kein Export von Ergebnissen.
 
@@ -49,6 +51,8 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 ## 3. Block 0: Wo stehe ich
 
+**Motto:** Erst mal gucken, wo du stehst. Ohne Noten.
+
 **Zweck:** Zeigt vor dem Start, wo du schon sicher bist und welche Blöcke dir am meisten bringen. Keine Note, kein Vergleich, das Ergebnis bleibt in deinem Browser.
 
 **Vier Fähigkeiten** (Gliederungsidee nach Quelle 11, eigene Worte):
@@ -84,6 +88,10 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Lernziele:** Du kannst erklären, wie ein Sprachmodell eine Antwort erzeugt, warum es Dinge erfindet und warum es trotzdem nützlich ist.
 
+**Motto:** Klingt gut. Muss aber nicht stimmen.
+
+**Fachbegriffe:** Sprachmodell = large language model (LLM): Programm, das aus sehr vielen Texten gelernt hat, wie Sprache weitergeht; Token = token: Wort oder Wortteil, aus dem das Modell seine Antwort zusammensetzt; Halluzination = hallucination: erfundene Aussage, die echt klingt; Kontextfenster = context window: alles, was das Modell im Gespräch gerade sieht; Wissensstand = knowledge cutoff: Datum, bis zu dem die Trainingstexte reichen; Trainingsdaten = training data: Texte, aus denen das Modell gelernt hat
+
 **Kurzinhalt:**
 - Ein Sprachmodell (auch LLM, „Large Language Model“) hat aus sehr vielen Texten gelernt, welches Wort wahrscheinlich als Nächstes kommt. Es schreibt eine Antwort Stück für Stück, jedes Stück nach Wahrscheinlichkeit. (Fakt)
 - Diese Stücke heißen Token: Wörter oder Wortteile. (Fakt)
@@ -110,6 +118,10 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 ## 5. Block 2: Gut fragen und mit KI lernen
 
 **Lernziele:** Du kannst eine Frage so stellen, dass die KI dir beim Lernen hilft, statt für dich zu arbeiten.
+
+**Motto:** Wer nur abschreibt, lernt vor allem Kopieren.
+
+**Fachbegriffe:** Prompt = prompt: deine Eingabe an die KI; Rolle = role prompting: der KI eine Rolle geben, z. B. Nachhilfelehrer; Rückmeldung = feedback: Hinweise zu deiner eigenen Arbeit; Lernplan = study plan: Plan, wann du was wiederholst
 
 **Kurzinhalt:**
 - Eine gute Frage hat fünf Bausteine: Ziel (was willst du erreichen), Hintergrund (Fach, Klasse, was du schon kannst), Form (Liste, kurze Erklärung, Beispiel), Grenzen (was die KI nicht tun soll, z. B. Lösung verraten), Prüfung (woran du merkst, ob die Antwort passt). Eine Rolle („Erkläre wie ein Nachhilfelehrer“) ist optional. (Einschätzung)
@@ -144,6 +156,10 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Lernziele:** Du weißt, wann KI-Nutzung erlaubt ist, wie du sie angibst und wo Täuschung beginnt.
 
+**Motto:** Ehrlich währt am längsten. Auch bei der Facharbeit.
+
+**Fachbegriffe:** Täuschung = cheating, academic dishonesty: eine fremde Leistung als eigene ausgeben; Plagiat = plagiarism: fremde Texte oder Ideen ohne Angabe übernehmen; Kennzeichnung = disclosure, AI attribution: angeben, wofür du KI genutzt hast; Autorschaft = authorship: wer einen Text tatsächlich geschrieben hat
+
 **Kurzinhalt:**
 - Was erlaubt ist, entscheidet die Lehrkraft für die jeweilige Aufgabe. Wenn nichts gesagt wurde: vorher fragen. (Einschätzung, Q5)
 - In NRW gilt: Wer KI nutzt und es nicht angibt, täuscht über die Autorschaft. Wer KI nutzt, obwohl sie ausgeschlossen war, begeht einen Täuschungsversuch mit unzulässigem Hilfsmittel. (Fakt, Q5)
@@ -170,6 +186,10 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Lernziele:** Du kannst eine KI-Antwort prüfen, Quellen nachsehen und erkennen, wo eine Antwort einseitig ist.
 
+**Motto:** Vertrauen ist gut. Quelle öffnen ist besser.
+
+**Fachbegriffe:** Faktencheck = fact-checking: eine Aussage an verlässlichen Quellen prüfen; Quelle = source: woher eine Information stammt; Verzerrung = bias: Schieflage durch Vorurteile oder Lücken in den Trainingstexten; Gefälligkeit = sycophancy: Neigung der KI, dir zuzustimmen
+
 **Kurzinhalt:**
 - Drei schnelle Prüfungen: Gibt es die genannte Quelle wirklich? Steht dort, was die KI behauptet? Sagt eine zweite, unabhängige Quelle dasselbe? (Einschätzung)
 - KI erfindet Quellen, Zitate, Seitenzahlen und Links, die echt aussehen. (Fakt)
@@ -195,6 +215,10 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Lernziele:** Du weißt, was nicht in einen KI-Chat gehört, und wie du dich und andere schützt.
 
+**Motto:** Der Chat ist kein Tagebuch. Auch wenn er so nett fragt.
+
+**Fachbegriffe:** personenbezogene Daten = personal data: alles, was sich einer Person zuordnen lässt; Datenschutz = data protection, privacy: Schutz dieser Daten; Nutzungsbedingungen = terms of service: Regeln des Anbieters, auch zum Mindestalter; Platzhalter = placeholder: Ersatzwort wie PERSON_1 statt eines echten Namens; Recht am eigenen Bild = right to one's own image: du entscheidest, ob Bilder von dir verbreitet werden
+
 **Kurzinhalt:**
 - Was du in einen KI-Chat schreibst oder hochlädst, landet beim Anbieter. Je nach Dienst und Einstellung kann es gespeichert, von Menschen geprüft oder zum Training genutzt werden. (Fakt)
 - Nicht in den Chat: Passwörter und Zugangscodes, vollständiger Name mit Adresse, Telefonnummer, Ausweis- oder Gesundheitsdaten, Fotos von dir oder anderen, private Nachrichten anderer. (Einschätzung)
@@ -209,7 +233,7 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 2. Fremde Fotos nur mit Erlaubnis.
 3. Erst Platzhalter, dann einfügen.
 
-**Elternhinweis:** Thema war, welche Daten nicht in KI-Dienste gehören, und die Altersgrenzen der Dienste. Gesprächsfrage: „Welche KI-Dienste nutzt du, und haben wir zusammen die Einstellungen angesehen?“ Die Altersgrenzen gängiger Dienste stehen mit Datum in Abschnitt 1.
+**Elternhinweis:** Thema war, welche Daten nicht in KI-Dienste gehören, und die Altersgrenzen der Dienste. Gesprächsfrage: „Welche KI-Dienste nutzt du, und haben wir zusammen die Einstellungen angesehen?“ Die Altersgrenzen gängiger Dienste stehen mit Datum auf der Seite für Eltern.
 
 **Selbsttest:**
 1. Nenne drei Dinge, die nicht in einen KI-Chat gehören. → z. B. Passwörter, Adresse mit Name, Telefonnummer, Fotos anderer, Gesundheitsdaten.
@@ -220,6 +244,10 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 ## 9. Block 6: Fakes und Betrug
 
 **Lernziele:** Du erkennst Warnzeichen für Deepfakes und KI-Betrug und weißt, was du tun kannst.
+
+**Motto:** Nicht alles, was echt aussieht, ist echt. Auch nicht am Telefon.
+
+**Fachbegriffe:** Deepfake = deepfake: mit KI gefälschtes Bild, Video oder Tonstück; Stimmklon = voice clone: mit KI nachgemachte Stimme; Phishing = phishing: Betrugsnachricht, die an Daten oder Geld will; Social Engineering = social engineering: Menschen durch Druck oder Vertrauen zu etwas bringen
 
 **Kurzinhalt:**
 - Deepfakes sind mit KI erzeugte oder veränderte Bilder, Videos oder Tonaufnahmen, die echt wirken. (Fakt)
@@ -247,7 +275,11 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Lernziele:** Du kannst einschätzen, was ein KI-Chatbot als Gesprächspartner leisten kann und wo die Grenzen liegen.
 
-**Hinweis zur Sensibilität:** Dieses Thema berührt Einsamkeit und psychische Belastung. Eltern sollten den Block kennen. Der Block nennt Hilfsangebote sichtbar.
+**Motto:** Hat immer Zeit. Kennt dich trotzdem nicht.
+
+**Fachbegriffe:** Chatbot = chatbot: Programm, mit dem man in Textform spricht; Companion-App = AI companion: Chatbot, der als Freund oder Figur auftritt; emotionale Abhängigkeit = emotional dependence: sich ohne etwas schlecht fühlen und es kaum lassen können
+
+**Hinweis:** Hier geht es auch um Einsamkeit und Belastung. Wenn dich etwas davon betrifft: Hilfsangebote stehen unten in diesem Block und auf der Seite für Eltern. Eltern sollten diesen Block kennen.
 
 **Kurzinhalt:**
 - Companion-Apps sind KI-Chatbots, die als Freund, Partner oder Figur auftreten. Sie sind darauf ausgelegt, dass man möglichst lange und oft mit ihnen spricht. (Einschätzung)
@@ -272,7 +304,7 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 ## 11. Werkzeuge der App
 
-### 11.1 Daten schützen (ersetzt den Platzhalter-Trainer)
+### 11.1 Daten schützen
 
 Text einfügen, die App erkennt lokal Mailadressen, Telefonnummern und Webadressen und ersetzt sie durch MAIL_n, TELEFON_n, LINK_n. Namen, Adressen und Schulnamen markiert man selbst, die App ersetzt sie durch PERSON_n, ORT_n, SCHULE_n. Gleicher Wert ergibt gleichen Platzhalter. Nichts wird gespeichert oder gesendet. Hinweis: Die Erkennung findet nicht alles. Selbst noch einmal lesen.
 
@@ -282,7 +314,7 @@ Die App fragt nacheinander, das erste Ja entscheidet:
 1. Enthält es Passwörter, PINs oder Zugangscodes? Ja → Nein, nie.
 2. Sind Fotos oder Videos von anderen Personen dabei? Ja → Nur mit deren Erlaubnis, und besser gar nicht.
 3. Enthält es Gesundheitsdaten, Ausweisdaten oder sehr Privates (deins oder von anderen)? Ja → Nein.
-4. Enthält es Namen, Adressen, Telefonnummern oder Nachrichten anderer? Ja → Erst Platzhalter einsetzen (Werkzeug 11.1).
+4. Enthält es Namen, Adressen, Telefonnummern oder Nachrichten anderer? Ja → Erst Platzhalter einsetzen (Werkzeug „Daten schützen“).
 5. Ist es eine Prüfungs- oder Klausuraufgabe, bei der KI nicht erlaubt ist? Ja → Nein.
 Sonst → Ja, mit einem Dienst, den du nutzen darfst.
 
@@ -303,19 +335,59 @@ Je Runde eine Aussage, richtig oder falsch:
 
 Fünf Felder (Ziel, Hintergrund, Form, Grenzen, Prüfung) plus optional Rolle, Live-Vorschau, Kopieren, Lern-Vorlagen L1 bis L7 aus Block 2 einfügbar.
 
-### 11.5 Fragen-Check (ersetzt das Bewertungsschema, vereinfacht)
+### 11.5 Fragen-Check (nicht umgesetzt)
 
 Drei Regler 1 bis 3: Ziel klar? Hintergrund genannt? Grenzen gesetzt? Ab 7 von 9 Punkten: „Gute Frage.“ (Vorschlag, offen)
 
 ## 12. Kernbegriffe für die Antwortprüfung
 
-Werden nach Freigabe der Fragen erstellt, Format wie in der Vorgängerversion: Frage-ID | Kern: Begriff (Synonyme) | Fehlvorstellung.
+**Status:** Entwurf v0.2 vom 10.12.2026, Gegenlese durch die Eltern steht aus.
 
-## 13. Offene Punkte für die Freigabe
+**Zweck:** Nach dem Aufdecken vergleicht die App deine Antwort mit den Kernbegriffen der Lösung und gibt einen Hinweis in drei Stufen: Richtung stimmt, teilweise, kein Kernbegriff. Eine typische Fehlvorstellung wird zusätzlich benannt. Das ist ein Begriffsvergleich, keine Bedeutungsprüfung. Verneinungen („nicht X“) erkennt er nicht.
 
-1. Titel der App (Vorschlag in Abschnitt 0).
-2. Humor und Mottos: Die Vorgängerversion hatte Trennfolien mit eigenen Mottos. Sollen die Blöcke neue Mottos bekommen (z. B. rheinisch, da NRW) oder keine?
-3. Bilingual: Sollen Fachbegriffe zusätzlich auf Englisch erscheinen (Glossar) oder einzelne Blöcke auf Englisch? Derzeit nicht vorgesehen.
-4. Rechtliche Formulierungen in Block 6 (Q8) und Hilfenummern (Q9, Q10) am 10.12.2026 online geprüft. Vor Veröffentlichung erneut prüfen; § 184k und § 201b nach Inkrafttreten einarbeiten.
-5. Lernfolien: Für das Selbstlernen schlage ich je Block ein kurzes Foliendokument zum Durchklicken (8 bis 10 Folien) und ein Elternhandout (eine Seite) vor, statt Vortragsfolien.
-6. Werkzeug 11.5 behalten oder weglassen.
+**Format:** Frage-ID | Kern: Name (Begriffe); Name (Begriffe) | Fehlvorstellung: Begriffe. Begriffe sind Wortanfänge in Kleinschreibung, Umlaute als ae, oe, ue, ss. Frage-IDs: b0-q1 bis b0-q8 für Block 0 in der Reihenfolge von Abschnitt 3, sonst bN-qM.
+
+- b0-q1 | Kern: Lehrkraft fragen (lehr, frag, nachfrag, erlaub); Nutzung angeben (angeb, kennzeichn, offenleg, hinschreib) | Fehlvorstellung: einfach nutzen, merkt keiner
+- b0-q2 | Kern: komplette Hausaufgabe (komplett, ganz, hausaufgabe, schreiben lassen, abgeben); lernt nichts (lern, nichts, verstehe); Täuschung (taeusch, schummel, betrug) | Fehlvorstellung: erklaeren lassen, abfragen
+- b0-q3 | Kern: das zweite (zweit, lösungsweg, loesungsweg, schritt, erklaer); selbst verstehen (versteh, selbst, selber, lern) | Fehlvorstellung: erste, schneller
+- b0-q4 | Kern: Ziel (ziel, wozu, zweck); Hintergrund (hintergrund, klasse, fach, kann schon, vorwissen, kontext); Form (form, format, liste, laenge) | Fehlvorstellung: rolle reicht, bitte
+- b0-q5 | Kern: Nein (nein, nicht uebernehm, nicht einfach); erfindet Quellen (erfind, ausgedacht, halluz, falsch); selbst nachsehen (nachseh, nachschau, pruef, check, bibliothek, suchen) | Fehlvorstellung: ja, stimmt immer
+- b0-q6 | Kern: Herkunft (wer, herkunft, quelle, zuerst, veroeffentlich, absender); seriöse Medien (medien, nachricht, zeitung, seriös, serioes, bericht); Auffälligkeiten (auffaell, bild, ton, komisch, fehler) | Fehlvorstellung: teilen, weiterleiten
+- b0-q7 | Kern: Erlaubnis (erlaub, einwillig, fragen, zustimm, einverstand); Anbieter (anbieter, server, hochgeladen, firma, gespeichert); verboten (verbot, recht, bild, strafbar) | Fehlvorstellung: ja klar, egal
+- b0-q8 | Kern: Werkzeug nennen (werkzeug, tool, name, welche ki, chatgpt, programm); Zweck (wofuer, zweck, wozu, genutzt fuer); Prompts beifügen (prompt, eingabe, beifueg, anhang) | Fehlvorstellung: gar nicht, muss man nicht
+- b1-q1 | Kern: wahrscheinlicher Text (wahrscheinlich, plausib, statistik, klingt); kein Wissen (kein wissen, weiss nicht, weiss nichts, nicht wahr, wahrheit, keine ahnung); Raten belohnt (rat, belohn, training) | Fehlvorstellung: falsche einstellung, luegt, absicht
+- b1-q2 | Kern: Wort oder Wortteil (wort, wortteil, silbe, stueck, teil); Baustein der Antwort (antwort, zusammen, baustein, erzeugt) | Fehlvorstellung: buchstabe, satz, muenze
+- b1-q3 | Kern: Wissensstand (wissensstand, datum, stand, cutoff, aelter, trainiert bis); keine Internetsuche (internet, suche, online, aktuell); rät (rat, erfind, halluz) | Fehlvorstellung: weiss alles
+- b1-q4 | Kern: Kontextfenster (kontext, context, fenster); Nachrichten (nachricht, frage, eingabe, verlauf); Antworten (antwort); Dateien (datei, hochgeladen, dokument, bild) | Fehlvorstellung: ganzes internet, alles, meine anderen chats
+- b2-q1 | Kern: Ziel (ziel); Hintergrund (hintergrund, kontext); Form (form, format); Grenzen (grenz); Prüfung (pruef, kontroll) | Fehlvorstellung: bitte, danke
+- b2-q2 | Kern: erklären oder abfragen (erklaer, abfrag, rueckmeld, feedback, verstehen); selbst lösen (selbst, selber, eigen); Lösung übernehmen (uebernehm, abschreib, kopier, abgeben) | Fehlvorstellung: kein unterschied
+- b2-q3 | Kern: Grenze setzen (grenz, schreib, sag, verbiet, ausdruecklich, bitte); nur Hinweise (hinweis, tipp, schritt, ansatz); kein Ergebnis (kein ergebnis, keine loesung, nicht verraten, ohne loesung) | Fehlvorstellung: geht nicht
+- b2-q4 | Kern: lieber plausible Antwort (plausib, antwort, irgendwas, rat, erfind); sonst kein Eingeständnis (weiss ich nicht, zugeben, unsicher, eingesteh) | Fehlvorstellung: hoeflich, freundlich
+- b3-q1 | Kern: vorher fragen (frag, nachfrag, lehr, erlaub) | Fehlvorstellung: einfach nutzen, erlaubt, egal
+- b3-q2 | Kern: Werkzeug (werkzeug, tool, name, welche ki, programm); Zweck (wofuer, zweck, wozu); Prompts und KI-Text (prompt, ki text, ki-text, verlauf, beifueg) | Fehlvorstellung: nichts, nur ki
+- b3-q3 | Kern: Täuschung (taeusch); Autorschaft (autor, urheber, verfasser) | Fehlvorstellung: erlaubt, plagiat
+- b3-q4 | Kern: du (ich, du, selbst, selber, mein, schueler); prüfen (pruef, kontroll, check, verantwort) | Fehlvorstellung: die ki, der anbieter, niemand
+- b4-q1 | Kern: gibt es ihn (gibt es, existier, wirklich, echt, finden); steht das dort (steht, inhalt, lesen, drin, sagt); zweite Quelle (zweit, andere quelle, unabhaengig, vergleich) | Fehlvorstellung: link reicht, glaube
+- b4-q2 | Kern: Verzerrung (verzerr, schief, einseitig, bias); Vorurteile (vorurteil, klischee, stereotyp, luecke); aus Trainingstexten (training, texte, gelernt, daten, menschen) | Fehlvorstellung: absicht, programmiert
+- b4-q3 | Kern: Meinung in der Frage (meinung, voraus, unterstell, frage enthaelt, suggestiv, schon drin); Bestätigung (bestaetig, zustimm, recht geb); Pro und Contra (pro, contra, dafuer, dagegen, beide seiten, abwaeg) | Fehlvorstellung: keins, falsche frage
+- b4-q4 | Kern: falsch wiedergegeben (falsch, wiedergeb, anders, verdreh); Link erfunden (erfund, erfind, gibt es nicht, ausgedacht); öffnen und lesen (oeffn, lesen, anklick, nachseh) | Fehlvorstellung: link reicht
+- b5-q1 | Kern: Passwörter (passwort, pin, zugang, code); Adresse oder Telefon (adress, telefon, handy, nummer, name); Fotos (foto, bild); Gesundheit (gesund, krank, ausweis) | Fehlvorstellung: hausaufgabe
+- b5-q2 | Kern: Platzhalter (platzhalt, ersetz, anonym, schwaerz, unkenntlich, namen weg); zusammenfassen (zusammenfass, eigenen worten, beschreib, nicht einfueg) | Fehlvorstellung: screenshot, einfach einfueg
+- b5-q3 | Kern: Einwilligung (einwillig, erlaub, frag, zustimm, einverstand); beim Anbieter (anbieter, hochgeladen, server, firma); Verbreiten verboten (verbreit, verbot, recht, strafbar, teil) | Fehlvorstellung: egal, nur spass
+- b5-q4 | Kern: Nutzungsbedingungen (nutzungsbeding, agb, bedingung, terms) | Fehlvorstellung: app store, alter egal
+- b6-q1 | Kern: Herkunft (herkunft, quelle, wer, absender, veroeffentlich); seriöse Medien (medien, bericht, nachricht, zeitung, serioes); Plausibilität (plausib, passt, glaubwuerd, sinn) | Fehlvorstellung: haende, pixel, sieht man immer
+- b6-q2 | Kern: auflegen (aufleg, beend, nicht zahl); zurückrufen (zurueckruf, selbst anruf, bekannte nummer); Codewort (codewort, kennwort, passwort, frage stell) | Fehlvorstellung: geld schicken, ueberweis
+- b6-q3 | Kern: KI schreibt fehlerfrei (fehlerfrei, keine fehler, korrekt, perfekt, ki schreibt); persönlich (persoenlich, individuell, passend) | Fehlvorstellung: stimmt doch
+- b6-q4 | Kern: nicht weiterleiten (nicht weiterleit, nicht teil, nicht verbreit); Beweise sichern (screenshot, beweis, sicher, speicher); Erwachsene (eltern, erwachsen, lehr, vertrauen); melden (meld, plattform, report) | Fehlvorstellung: weiterleit, ignorier
+- b7-q1 | Kern: passender Text (text, passend, erzeugt, gefaellig, wahrscheinlich); weiter chatten (lange, weiter, bindung, nutzen, produkt, geld, zeit) | Fehlvorstellung: mag mich, freund, gefuehl
+- b7-q2 | Kern: weniger Menschen (menschen, freunde, kontakt, familie, weniger); Schlaf (schlaf, nacht, muede); Unruhe ohne App (unruh, schlecht, ohne app, vermiss, nervoes); Verheimlichen (heimlich, versteck, verheimlich) | Fehlvorstellung: oft nutzen
+- b7-q3 | Kern: beim Anbieter (anbieter, firma, server, unternehmen); gespeichert oder ausgewertet (gespeichert, speicher, ausgewertet, training, gelesen) | Fehlvorstellung: mir, privat, niemand
+- b7-q4 | Kern: Nummer gegen Kummer (kummer, 116 111, 116111, jugendtelefon); TelefonSeelsorge (seelsorge, 0800); anonym und kostenlos (anonym, kostenlos) | Fehlvorstellung: chatbot
+
+## 13. Entscheidungen und offene Punkte
+
+Entschieden am 10.12.2026 (Auftraggeber): Titel „KI Lernapp“; neue Mottos; englische Fachbegriffe in jedem Block und im Glossar; Lernfolien je Block und ein Elternhandout statt Vortragsfolien; Einzelplatz ohne Installation; kein Export von Ergebnissen.
+
+Nicht umgesetzt (keine Entscheidung): Werkzeug 11.5 Fragen-Check.
+
+Offen: Gegenlese durch die Eltern. Vor jeder Weitergabe Altersgrenzen, Hilfenummern und Stand des Gesetzentwurfs (Q8) neu prüfen.
