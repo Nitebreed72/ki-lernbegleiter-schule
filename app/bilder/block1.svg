@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Segoe UI, system-ui, Roboto, Arial, sans-serif"><defs><pattern id="karo" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d6dff0" stroke-width="1"/></pattern></defs><rect width="640" height="400" fill="#ffffff"/><rect width="640" height="400" fill="url(#karo)"/><line x1="40" y1="0" x2="40" y2="400" stroke="#e8a0a0" stroke-width="1.5"/>
+<rect x="70" y="50" width="500" height="56" rx="28" fill="#eef2ff" stroke="#1e40af" stroke-width="2.5"/>
+<text x="96" y="86" font-size="24" fill="#1b2230">Nach der Schule gehe ich <tspan fill="#1e40af" font-weight="700">…</tspan></text>
+<rect x="84" y="142" width="80" height="36" rx="5" fill="#ffe45c"/>
+<g font-size="22" fill="#1b2230">
+<text x="90" y="168" font-weight="700">nach</text><rect x="190" y="146" width="288" height="30" rx="4" fill="#1e40af"/><text x="490" y="168" font-weight="700">48 %</text>
+<text x="90" y="228">zum</text><rect x="190" y="206" width="162" height="30" rx="4" fill="#7c93d9"/><text x="364" y="228">27 %</text>
+<text x="90" y="288">direkt</text><rect x="190" y="266" width="66" height="30" rx="4" fill="#b8c6ec"/><text x="268" y="288">11 %</text>
+</g>
+
+<text x="90" y="350" font-size="20" fill="#1b2230" font-weight="600">Wahrscheinlich ≠ wahr</text>
+<text x="560" y="350" font-size="15" fill="#4b5565" text-anchor="end">Beispielwerte</text>
+</svg>

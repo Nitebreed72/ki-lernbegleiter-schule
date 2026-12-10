@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Segoe UI, system-ui, Roboto, Arial, sans-serif"><defs><pattern id="karo" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d6dff0" stroke-width="1"/></pattern></defs><rect width="640" height="400" fill="#ffffff"/><rect width="640" height="400" fill="url(#karo)"/><line x1="40" y1="0" x2="40" y2="400" stroke="#e8a0a0" stroke-width="1.5"/>
+<g transform="translate(80 40)">
+<rect width="170" height="310" rx="26" fill="#ffffff" stroke="#1b2230" stroke-width="4"/>
+<rect x="14" y="40" width="142" height="230" rx="8" fill="#eef2ff"/>
+<circle cx="85" cy="100" r="30" fill="#9aaee6"/><path d="M45 170 c10 -40 70 -40 80 0" fill="#9aaee6"/>
+<text x="85" y="210" font-size="15" text-anchor="middle" fill="#1b2230">Unbekannt</text>
+<g fill="none" stroke="#1e40af" stroke-width="3" stroke-linecap="round"><path d="M190 60 q16 16 0 32 M206 46 q28 30 0 60"/></g>
+</g>
+<g transform="translate(250 40)"><path d="M0 20 q0 -20 20 -20 h150 q20 0 20 20 v44 q0 20 -20 20 h-120 l-22 18 v-18 h-8 q-20 0 -20 -20 z" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+<text x="16" y="34" font-size="16" fill="#1b2230">„Ich bin's, ich brauche</text><text x="16" y="58" font-size="16" font-weight="700" fill="#b91c1c">sofort Geld!“</text></g>
+<g font-size="20" fill="#1b2230" font-weight="600">
+<g transform="translate(330 180)"><circle cx="16" cy="16" r="16" fill="#1e40af"/><text x="16" y="23" fill="#fff" text-anchor="middle">1</text><text x="44" y="23">Auflegen</text></g>
+<g transform="translate(330 236)"><circle cx="16" cy="16" r="16" fill="#1e40af"/><text x="16" y="23" fill="#fff" text-anchor="middle">2</text><text x="44" y="23">Selbst zurückrufen</text></g>
+<g transform="translate(330 292)"><circle cx="16" cy="16" r="16" fill="#1e40af"/><text x="16" y="23" fill="#fff" text-anchor="middle">3</text><rect x="38" y="0" width="176" height="32" rx="4" fill="#ffe45c"/><text x="48" y="23">Codewort fragen</text></g>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Segoe UI, system-ui, Roboto, Arial, sans-serif"><defs><pattern id="karo" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d6dff0" stroke-width="1"/></pattern></defs><rect width="640" height="400" fill="#ffffff"/><rect width="640" height="400" fill="url(#karo)"/><line x1="40" y1="0" x2="40" y2="400" stroke="#e8a0a0" stroke-width="1.5"/>
+<g transform="translate(70 70)">
+<rect width="270" height="150" rx="6" fill="#ffffff" stroke="#1b2230" stroke-width="2.5"/>
+<text x="20" y="38" font-size="18" font-weight="700" fill="#1b2230">Quelle:</text>
+<g stroke="#c9d3e6" stroke-width="10" stroke-linecap="round"><path d="M20 70 h220 M20 98 h180 M20 126 h200"/></g>
+</g>
+<g transform="translate(250 150)"><circle r="62" fill="#eef2ff" fill-opacity=".6" stroke="#1b2230" stroke-width="7"/><path d="M44 44 L104 104" stroke="#1b2230" stroke-width="16" stroke-linecap="round"/></g>
+<g font-size="20" fill="#1b2230">
+<g transform="translate(390 90)"><rect width="30" height="30" rx="5" fill="#1e40af"/><path d="M7 15 l6 6 l11 -13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="44" y="22">Gibt es sie?</text></g>
+<g transform="translate(390 160)"><rect width="30" height="30" rx="5" fill="#1e40af"/><path d="M7 15 l6 6 l11 -13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="44" y="22">Steht das dort?</text></g>
+<g transform="translate(390 230)"><rect width="30" height="30" rx="5" fill="#1e40af"/><path d="M7 15 l6 6 l11 -13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="44" y="22">Zweite Quelle?</text></g>
+</g>
+<rect x="70" y="316" width="400" height="40" rx="5" fill="#ffe45c"/><text x="270" y="343" font-size="19" font-weight="700" fill="#1b2230" text-anchor="middle">Quelle genannt ist nicht Quelle geprüft.</text>
+</svg>

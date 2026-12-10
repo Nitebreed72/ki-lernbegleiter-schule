@@ -13,6 +13,7 @@ Einzige fachliche Quelle für App, Lernfolien und Elternhandout. Was hier nicht 
 - **Werkzeugneutral:** Die App empfiehlt keinen bestimmten KI-Dienst. Sie spricht von „dem KI-Werkzeug, das du nutzen darfst“: von der Schule freigegeben oder mit Zustimmung der Eltern. Begründung in Block 5 und Abschnitt 1.
 - **Keine Inhalte aus anderen Projekten:** Keine Inhalte, Beispiele, Mottos oder Unterlagen aus anderen Projekten des Auftraggebers.
 - **Englisch:** Jeder Block nennt seine Fachbegriffe auf Deutsch und Englisch (Zeile „Fachbegriffe“). Die App sammelt sie in einem Glossar.
+- **Bilder:** Jeder Block hat eine eigene Illustration (Zeile „Bild“, zugleich Alternativtext). Die Illustrationen sind für dieses Projekt als SVG gezeichnet, ohne fremde Bildquellen.
 - **Mottos:** Jeder Block hat ein eigenes Motto (Zeile „Motto“), trocken, nie in der Sachaussage selbst.
 - **Ton:** klar, ernst in der Sache, trocken-humorvoll, nie herablassend. Humor nie auf Kosten von Personen und nie in der Sachaussage selbst. Kein Jugendsprech-Imitat.
 - **Datenschutz der App:** läuft offline, sendet nichts, speichert Fortschritt nur im Browser. Kein Export von Ergebnissen.
@@ -53,6 +54,8 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Motto:** Erst mal gucken, wo du stehst. Ohne Noten.
 
+**Bild:** Karte mit einer Markierung „Du bist hier“ und vier Wegweisern: Entscheiden, Beschreiben, Beurteilen, Verantworten.
+
 **Zweck:** Zeigt vor dem Start, wo du schon sicher bist und welche Blöcke dir am meisten bringen. Keine Note, kein Vergleich, das Ergebnis bleibt in deinem Browser.
 
 **Vier Fähigkeiten** (Gliederungsidee nach Quelle 11, eigene Worte):
@@ -90,6 +93,8 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Motto:** Klingt gut. Muss aber nicht stimmen.
 
+**Bild:** Der Satzanfang „Nach der Schule gehe ich …“ mit drei möglichen nächsten Wörtern und Balken: „nach“ 48 %, „zum“ 27 %, „direkt“ 11 % (Beispielwerte). Das Modell wählt nach Wahrscheinlichkeit, nicht nach Wahrheit.
+
 **Fachbegriffe:** Sprachmodell = large language model (LLM): Programm, das aus sehr vielen Texten gelernt hat, wie Sprache weitergeht; Token = token: Wort oder Wortteil, aus dem das Modell seine Antwort zusammensetzt; Halluzination = hallucination: erfundene Aussage, die echt klingt; Kontextfenster = context window: alles, was das Modell im Gespräch gerade sieht; Wissensstand = knowledge cutoff: Datum, bis zu dem die Trainingstexte reichen; Trainingsdaten = training data: Texte, aus denen das Modell gelernt hat
 
 **Kurzinhalt:**
@@ -120,6 +125,8 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 **Lernziele:** Du kannst eine Frage so stellen, dass die KI dir beim Lernen hilft, statt für dich zu arbeiten.
 
 **Motto:** Wer nur abschreibt, lernt vor allem Kopieren.
+
+**Bild:** Fünf gestapelte Bausteine: Ziel, Hintergrund, Form, Grenzen, Prüfung. Obenauf ein kleinerer Baustein „Rolle (optional)“.
 
 **Fachbegriffe:** Prompt = prompt: deine Eingabe an die KI; Rolle = role prompting: der KI eine Rolle geben, z. B. Nachhilfelehrer; Rückmeldung = feedback: Hinweise zu deiner eigenen Arbeit; Lernplan = study plan: Plan, wann du was wiederholst
 
@@ -158,6 +165,8 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Motto:** Ehrlich währt am längsten. Auch bei der Facharbeit.
 
+**Bild:** Drei Schritte als Weg: Fragen, Nutzen, Angeben. Am Ende ein Heft mit dem Vermerk „KI genutzt für: Gliederungsideen. Prompts liegen bei.“
+
 **Fachbegriffe:** Täuschung = cheating, academic dishonesty: eine fremde Leistung als eigene ausgeben; Plagiat = plagiarism: fremde Texte oder Ideen ohne Angabe übernehmen; Kennzeichnung = disclosure, AI attribution: angeben, wofür du KI genutzt hast; Autorschaft = authorship: wer einen Text tatsächlich geschrieben hat
 
 **Kurzinhalt:**
@@ -188,6 +197,8 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Motto:** Vertrauen ist gut. Quelle öffnen ist besser.
 
+**Bild:** Eine Lupe über einer Quellenangabe mit drei Prüfpunkten: Gibt es die Quelle? Steht das dort? Sagt eine zweite Quelle dasselbe? Darunter: Quelle genannt ist nicht Quelle geprüft.
+
 **Fachbegriffe:** Faktencheck = fact-checking: eine Aussage an verlässlichen Quellen prüfen; Quelle = source: woher eine Information stammt; Verzerrung = bias: Schieflage durch Vorurteile oder Lücken in den Trainingstexten; Gefälligkeit = sycophancy: Neigung der KI, dir zuzustimmen
 
 **Kurzinhalt:**
@@ -216,6 +227,8 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 **Lernziele:** Du weißt, was nicht in einen KI-Chat gehört, und wie du dich und andere schützt.
 
 **Motto:** Der Chat ist kein Tagebuch. Auch wenn er so nett fragt.
+
+**Bild:** Ein Chatfenster mit der Nachricht „Hallo, ich bin PERSON_1, meine Nummer ist TELEFON_1“ statt echter Daten. Daneben durchgestrichen: Passwort, Adresse, Fotos von anderen.
 
 **Fachbegriffe:** personenbezogene Daten = personal data: alles, was sich einer Person zuordnen lässt; Datenschutz = data protection, privacy: Schutz dieser Daten; Nutzungsbedingungen = terms of service: Regeln des Anbieters, auch zum Mindestalter; Platzhalter = placeholder: Ersatzwort wie PERSON_1 statt eines echten Namens; Recht am eigenen Bild = right to one's own image: du entscheidest, ob Bilder von dir verbreitet werden
 
@@ -247,6 +260,8 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Motto:** Nicht alles, was echt aussieht, ist echt. Auch nicht am Telefon.
 
+**Bild:** Ein Telefon klingelt: „Ich bin's, ich brauche sofort Geld!“ Daneben drei Schritte: Auflegen, selbst zurückrufen, Codewort fragen.
+
 **Fachbegriffe:** Deepfake = deepfake: mit KI gefälschtes Bild, Video oder Tonstück; Stimmklon = voice clone: mit KI nachgemachte Stimme; Phishing = phishing: Betrugsnachricht, die an Daten oder Geld will; Social Engineering = social engineering: Menschen durch Druck oder Vertrauen zu etwas bringen
 
 **Kurzinhalt:**
@@ -276,6 +291,8 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 **Lernziele:** Du kannst einschätzen, was ein KI-Chatbot als Gesprächspartner leisten kann und wo die Grenzen liegen.
 
 **Motto:** Hat immer Zeit. Kennt dich trotzdem nicht.
+
+**Bild:** Links ein Chatbot in einer Sprechblase: „Ich hab immer Zeit für dich.“ Rechts zwei Menschen im Gespräch. Darunter: Echte Sorgen gehören zu echten Menschen.
 
 **Fachbegriffe:** Chatbot = chatbot: Programm, mit dem man in Textform spricht; Companion-App = AI companion: Chatbot, der als Freund oder Figur auftritt; emotionale Abhängigkeit = emotional dependence: sich ohne etwas schlecht fühlen und es kaum lassen können
 

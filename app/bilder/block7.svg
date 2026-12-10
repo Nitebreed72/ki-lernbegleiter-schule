@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Segoe UI, system-ui, Roboto, Arial, sans-serif"><defs><pattern id="karo" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d6dff0" stroke-width="1"/></pattern></defs><rect width="640" height="400" fill="#ffffff"/><rect width="640" height="400" fill="url(#karo)"/><line x1="40" y1="0" x2="40" y2="400" stroke="#e8a0a0" stroke-width="1.5"/>
+<g transform="translate(70 60)">
+<rect x="10" y="90" width="90" height="80" rx="18" fill="#eef2ff" stroke="#1b2230" stroke-width="3"/>
+<circle cx="40" cy="128" r="7" fill="#1b2230"/><circle cx="72" cy="128" r="7" fill="#1b2230"/><path d="M55 90 v-18" stroke="#1b2230" stroke-width="3"/><circle cx="55" cy="66" r="6" fill="#1e40af"/>
+<path d="M120 20 q0 -20 20 -20 h150 q20 0 20 20 v50 q0 20 -20 20 h-150 l-20 16 z" fill="#ffffff" stroke="#1b2230" stroke-width="2.5"/>
+<text x="138" y="38" font-size="16" fill="#1b2230">„Ich hab immer</text><text x="138" y="62" font-size="16" fill="#1b2230">Zeit für dich.“</text>
+</g>
+<g transform="translate(400 120)" fill="#1e40af">
+<circle cx="40" cy="30" r="24"/><path d="M4 130 q0 -70 36 -70 q36 0 36 70 z"/>
+<circle cx="140" cy="30" r="24" fill="#5f79d2"/><path d="M104 130 q0 -70 36 -70 q36 0 36 70 z" fill="#5f79d2"/>
+<path d="M70 -20 q20 -20 40 0" fill="none" stroke="#b91c1c" stroke-width="3"/><path d="M90 -34 c-6 -10 -20 -4 -12 8 l12 12 l12 -12 c8 -12 -6 -18 -12 -8z" fill="#b91c1c"/>
+</g>
+<rect x="90" y="320" width="460" height="42" rx="5" fill="#ffe45c"/>
+<text x="320" y="348" font-size="20" font-weight="700" fill="#1b2230" text-anchor="middle">Echte Sorgen gehören zu echten Menschen.</text>
+</svg>

@@ -111,7 +111,7 @@ def main():
         if q:
             f, a = frage_antwort(q.group(2))
             fragen0.append({"id": "b0-q" + q.group(1), "faehigkeit": gruppe, "frage": f, "loesung": a})
-    daten["block0"] = {"nr": 0, "titel": titel0, "motto": feld(r0, "Motto"), "zweck": feld(r0, "Zweck"),
+    daten["block0"] = {"nr": 0, "titel": titel0, "motto": feld(r0, "Motto"), "bild": feld(r0, "Bild"), "zweck": feld(r0, "Zweck"),
                        "faehigkeiten": faehigkeiten, "fragen": fragen0, "auswertung": feld(r0, "Auswertung")}
 
     # Blöcke 1 bis 7
@@ -122,7 +122,7 @@ def main():
             continue
         nr = int(m.group(1))
         b = {"nr": nr, "titel": m.group(2).strip(), "lernziele": feld(rumpf, "Lernziele"),
-             "motto": feld(rumpf, "Motto"), "hinweis": feld(rumpf, "Hinweis"),
+             "motto": feld(rumpf, "Motto"), "bild": feld(rumpf, "Bild"), "hinweis": feld(rumpf, "Hinweis"),
              "fachbegriffe": fachbegriffe(feld(rumpf, "Fachbegriffe")),
              "kurzinhalt": [kennzeichnung(s) for s in (liste_nach(rumpf, "Kurzinhalt") or [])],
              "merksaetze": liste_nach(rumpf, "Merksätze", True) or [],
@@ -139,7 +139,7 @@ def main():
                 if not vm:
                     fehler("Vorlage unlesbar: " + v)
                 b["vorlagen"].append({"id": vm.group(1), "titel": vm.group(2), "text": vm.group(3)})
-        for pflicht in ("lernziele", "motto", "elternhinweis"):
+        for pflicht in ("lernziele", "motto", "bild", "elternhinweis"):
             if not b[pflicht]:
                 fehler("Block %d ohne %s" % (nr, pflicht))
         if not (b["kurzinhalt"] and b["merksaetze"] and b["selbsttest"] and b["fachbegriffe"]):

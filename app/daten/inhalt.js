@@ -68,6 +68,7 @@ window.KI_DATEN = {
   "nr": 0,
   "titel": "Wo stehe ich",
   "motto": "Erst mal gucken, wo du stehst. Ohne Noten.",
+  "bild": "Karte mit einer Markierung „Du bist hier“ und vier Wegweisern: Entscheiden, Beschreiben, Beurteilen, Verantworten.",
   "zweck": "Zeigt vor dem Start, wo du schon sicher bist und welche Blöcke dir am meisten bringen. Keine Note, kein Vergleich, das Ergebnis bleibt in deinem Browser.",
   "faehigkeiten": [
    {
@@ -149,6 +150,7 @@ window.KI_DATEN = {
    "titel": "Wie ein Sprachmodell tickt",
    "lernziele": "Du kannst erklären, wie ein Sprachmodell eine Antwort erzeugt, warum es Dinge erfindet und warum es trotzdem nützlich ist.",
    "motto": "Klingt gut. Muss aber nicht stimmen.",
+   "bild": "Der Satzanfang „Nach der Schule gehe ich …“ mit drei möglichen nächsten Wörtern und Balken: „nach“ 48 %, „zum“ 27 %, „direkt“ 11 % (Beispielwerte). Das Modell wählt nach Wahrscheinlichkeit, nicht nach Wahrheit.",
    "hinweis": null,
    "fachbegriffe": [
     {
@@ -250,6 +252,7 @@ window.KI_DATEN = {
    "titel": "Gut fragen und mit KI lernen",
    "lernziele": "Du kannst eine Frage so stellen, dass die KI dir beim Lernen hilft, statt für dich zu arbeiten.",
    "motto": "Wer nur abschreibt, lernt vor allem Kopieren.",
+   "bild": "Fünf gestapelte Bausteine: Ziel, Hintergrund, Form, Grenzen, Prüfung. Obenauf ein kleinerer Baustein „Rolle (optional)“.",
    "hinweis": null,
    "fachbegriffe": [
     {
@@ -366,6 +369,7 @@ window.KI_DATEN = {
    "titel": "Hausaufgaben, Referate, Prüfungen",
    "lernziele": "Du weißt, wann KI-Nutzung erlaubt ist, wie du sie angibst und wo Täuschung beginnt.",
    "motto": "Ehrlich währt am längsten. Auch bei der Facharbeit.",
+   "bild": "Drei Schritte als Weg: Fragen, Nutzen, Angeben. Am Ende ein Heft mit dem Vermerk „KI genutzt für: Gliederungsideen. Prompts liegen bei.“",
    "hinweis": null,
    "fachbegriffe": [
     {
@@ -453,6 +457,7 @@ window.KI_DATEN = {
    "titel": "Prüfen statt glauben",
    "lernziele": "Du kannst eine KI-Antwort prüfen, Quellen nachsehen und erkennen, wo eine Antwort einseitig ist.",
    "motto": "Vertrauen ist gut. Quelle öffnen ist besser.",
+   "bild": "Eine Lupe über einer Quellenangabe mit drei Prüfpunkten: Gibt es die Quelle? Steht das dort? Sagt eine zweite Quelle dasselbe? Darunter: Quelle genannt ist nicht Quelle geprüft.",
    "hinweis": null,
    "fachbegriffe": [
     {
@@ -536,6 +541,7 @@ window.KI_DATEN = {
    "titel": "Meine Daten und die Daten anderer",
    "lernziele": "Du weißt, was nicht in einen KI-Chat gehört, und wie du dich und andere schützt.",
    "motto": "Der Chat ist kein Tagebuch. Auch wenn er so nett fragt.",
+   "bild": "Ein Chatfenster mit der Nachricht „Hallo, ich bin PERSON_1, meine Nummer ist TELEFON_1“ statt echter Daten. Daneben durchgestrichen: Passwort, Adresse, Fotos von anderen.",
    "hinweis": null,
    "fachbegriffe": [
     {
@@ -628,6 +634,7 @@ window.KI_DATEN = {
    "titel": "Fakes und Betrug",
    "lernziele": "Du erkennst Warnzeichen für Deepfakes und KI-Betrug und weißt, was du tun kannst.",
    "motto": "Nicht alles, was echt aussieht, ist echt. Auch nicht am Telefon.",
+   "bild": "Ein Telefon klingelt: „Ich bin's, ich brauche sofort Geld!“ Daneben drei Schritte: Auflegen, selbst zurückrufen, Codewort fragen.",
    "hinweis": null,
    "fachbegriffe": [
     {
@@ -715,6 +722,7 @@ window.KI_DATEN = {
    "titel": "KI als Freund?",
    "lernziele": "Du kannst einschätzen, was ein KI-Chatbot als Gesprächspartner leisten kann und wo die Grenzen liegen.",
    "motto": "Hat immer Zeit. Kennt dich trotzdem nicht.",
+   "bild": "Links ein Chatbot in einer Sprechblase: „Ich hab immer Zeit für dich.“ Rechts zwei Menschen im Gespräch. Darunter: Echte Sorgen gehören zu echten Menschen.",
    "hinweis": "Hier geht es auch um Einsamkeit und Belastung. Wenn dich etwas davon betrifft: Hilfsangebote stehen unten in diesem Block und auf der Seite für Eltern. Eltern sollten diesen Block kennen.",
    "fachbegriffe": [
     {

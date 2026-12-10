@@ -1,34 +1,37 @@
 /* KI Lernapp: neutrales Design, Systemschriften, keine externen Ressourcen. */
 :root {
-  --papier: #fbfaf7;
+  /* Schulheft: Papier, Königsblau wie Füllertinte, Textmarker-Gelb, Korrekturrot nur für Warnungen */
+  --papier: #f6f7f9;
   --flaeche: #ffffff;
-  --tinte: #1d2433;
-  --tinte-2: #4a5263;
-  --linie: #d9dbe0;
-  --akzent: #0f6b63;
-  --akzent-hell: #e3f1ef;
-  --akzent-2: #b4541f;
-  --hinweis: #fff6e0;
-  --hinweis-rand: #c98a12;
-  --warnung: #9b2c2c;
-  --fokus: #2b59c3;
-  --radius: 10px;
-  --schrift: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tinte: #1b2230;
+  --tinte-2: #4b5565;
+  --linie: #d8dee8;
+  --karo: #dfe6f2;
+  --akzent: #1e40af;
+  --akzent-hell: #eef2ff;
+  --marker: #ffe45c;
+  --hinweis: #fff8d6;
+  --hinweis-rand: #a37800;
+  --warnung: #b91c1c;
+  --fokus: #1e40af;
+  --radius: 12px;
+  --schrift: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --schrift-titel: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --papier: #14171d;
-    --flaeche: #1c2028;
-    --tinte: #e8eaee;
-    --tinte-2: #b3b9c5;
-    --linie: #343a46;
-    --akzent: #5cc2b6;
-    --akzent-hell: #1d3431;
-    --akzent-2: #f0a070;
-    --hinweis: #2e2817;
-    --hinweis-rand: #d9a43a;
-    --warnung: #f08a8a;
-    --fokus: #8fb0ff;
+    --papier: #12151c;
+    --flaeche: #1b1f29;
+    --tinte: #e8ebf2;
+    --tinte-2: #aab3c2;
+    --linie: #2f3644;
+    --karo: #232938;
+    --akzent: #8fa8ff;
+    --akzent-hell: #222a44;
+    --hinweis: #2d2814;
+    --hinweis-rand: #e0b84a;
+    --warnung: #f19999;
+    --fokus: #8fa8ff;
   }
 }
 * { box-sizing: border-box; }
@@ -44,17 +47,17 @@ main:focus { outline: none; }
 
 .titelleiste { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding: .7rem 1.5rem; background: var(--flaeche); border-bottom: 1px solid var(--linie); }
 .marke { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--tinte); font-weight: 700; font-size: 1.15rem; }
-.marke-zeichen { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 8px; background: var(--akzent); color: var(--flaeche); font-size: .95rem; letter-spacing: .03em; }
+.marke-zeichen { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 8px; background: var(--akzent); color: #fff; font-size: .95rem; letter-spacing: .03em; }
 .hauptnavigation ul { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; margin: 0; padding: 0; }
 .hauptnavigation a { display: block; padding: .4rem .7rem; border-radius: 6px; text-decoration: none; color: var(--tinte-2); }
 .hauptnavigation a:hover { background: var(--akzent-hell); color: var(--tinte); }
 .hauptnavigation a[aria-current="page"] { background: var(--akzent-hell); color: var(--akzent); font-weight: 600; }
 
 main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; }
-h1 { font-size: 1.9rem; line-height: 1.2; margin: .5rem 0 .3rem; }
+h1 { font-family: var(--schrift-titel); font-size: 2.1rem; line-height: 1.15; letter-spacing: -.01em; margin: .5rem 0 .3rem; }
 h2 { font-size: 1.3rem; margin: 2rem 0 .6rem; }
 h3 { font-size: 1.08rem; margin: 1.2rem 0 .4rem; }
-.motto { font-size: 1.1rem; color: var(--akzent-2); font-style: italic; margin: .2rem 0 1.2rem; }
+.motto { font-size: 1.1rem; font-weight: 600; color: var(--akzent); margin: .2rem 0 1.2rem; padding-left: .8rem; border-left: 3px solid var(--warnung); }
 .sekundaer { color: var(--tinte-2); font-size: .92rem; }
 .einleitung { font-size: 1.08rem; }
 
@@ -78,10 +81,12 @@ h3 { font-size: 1.08rem; margin: 1.2rem 0 .4rem; }
 .inhaltsliste li { margin: .45rem 0; }
 .etikett { display: inline-block; font-size: .75rem; padding: .05rem .45rem; margin-left: .35rem; border-radius: 99px; border: 1px solid var(--linie); color: var(--tinte-2); white-space: nowrap; vertical-align: .1em; }
 .etikett-fakt { border-color: var(--akzent); color: var(--akzent); }
-.etikett-einschaetzung { border-color: var(--akzent-2); color: var(--akzent-2); }
+.etikett-fakt { background: var(--akzent-hell); }
+.etikett-einschaetzung { border-style: dashed; }
 .merksaetze { counter-reset: m; list-style: none; padding: 0; }
-.merksaetze li { counter-increment: m; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); padding: .6rem .9rem .6rem 3rem; margin: .5rem 0; position: relative; font-weight: 600; }
-.merksaetze li::before { content: counter(m); position: absolute; left: .9rem; top: .55rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--akzent); color: var(--flaeche); display: grid; place-items: center; font-size: .85rem; }
+.merksaetze li { counter-increment: m; padding: .35rem 0 .35rem 2.6rem; margin: .6rem 0; position: relative; font-weight: 600; font-size: 1.12rem; }
+.merksaetze li span { background: linear-gradient(transparent 12%, var(--marker) 12%, var(--marker) 88%, transparent 88%); color: #1b2230; padding: 0 .3rem; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.merksaetze li::before { content: counter(m); position: absolute; left: 0; top: .35rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--akzent); color: var(--papier); display: grid; place-items: center; font-size: .85rem; }
 
 table { border-collapse: collapse; width: 100%; background: var(--flaeche); margin: .6rem 0; }
 th, td { border: 1px solid var(--linie); padding: .45rem .6rem; text-align: left; vertical-align: top; }
@@ -90,10 +95,10 @@ td[lang="en"] { font-style: italic; }
 
 button, .knopf { font: inherit; padding: .45rem .9rem; border-radius: 7px; border: 1px solid var(--akzent); background: var(--flaeche); color: var(--akzent); cursor: pointer; text-decoration: none; display: inline-block; }
 button:hover, .knopf:hover { background: var(--akzent-hell); }
-button.primaer, .knopf.primaer { background: var(--akzent); color: var(--flaeche); }
+button.primaer, .knopf.primaer { background: var(--akzent); color: var(--papier); }
 button.primaer:hover { filter: brightness(1.08); }
 button:disabled { opacity: .5; cursor: not-allowed; }
-button[aria-pressed="true"] { background: var(--akzent); color: var(--flaeche); }
+button[aria-pressed="true"] { background: var(--akzent); color: var(--papier); }
 .werkzeugleiste { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; align-items: center; }
 
 textarea, input[type=text], input[type=search], select { font: inherit; width: 100%; padding: .5rem .6rem; border: 1px solid var(--linie); border-radius: 7px; background: var(--flaeche); color: var(--tinte); }
@@ -128,3 +133,21 @@ label .sekundaer { font-weight: 400; }
   body { background: #fff; color: #000; }
   main { max-width: none; padding: 0; }
 }
+
+/* Illustrationen: immer auf Heftpapier, auch im dunklen Modus */
+.bild { margin: 0 0 1.4rem; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--linie); background: #fff; }
+.bild img { display: block; width: 100%; height: auto; }
+.bild figcaption { position: absolute; left: -9999px; }
+.kopf { display: grid; grid-template-columns: 1fr 1.05fr; gap: 1.5rem; align-items: center; margin-bottom: .5rem; }
+.kopf .bild { margin: 0; }
+@media (max-width: 46rem) { .kopf { grid-template-columns: 1fr; } }
+.karte-bild { margin: -1rem -1.1rem .5rem; border-bottom: 1px solid var(--linie); background: #fff; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
+.karte-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.karte { overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+.karte:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20, 30, 60, .08); }
+.karte:focus-within { outline: 3px solid var(--fokus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .karte { transition: none; } .karte:hover { transform: none; } }
+.start-kopf { background-color: var(--flaeche); background-image: linear-gradient(var(--karo) 1px, transparent 1px), linear-gradient(90deg, var(--karo) 1px, transparent 1px); background-size: 20px 20px; border: 1px solid var(--linie); border-radius: var(--radius); padding: 1.5rem 1.6rem; margin-bottom: 1.5rem; }
+.start-kopf h1 { margin-top: 0; }
+.markiert { background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); color: inherit; }
+@media (prefers-color-scheme: dark) { .markiert { background: none; text-decoration: underline 6px var(--hinweis-rand); text-underline-offset: 4px; } }

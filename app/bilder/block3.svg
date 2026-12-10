@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Segoe UI, system-ui, Roboto, Arial, sans-serif"><defs><pattern id="karo" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d6dff0" stroke-width="1"/></pattern></defs><rect width="640" height="400" fill="#ffffff"/><rect width="640" height="400" fill="url(#karo)"/><line x1="40" y1="0" x2="40" y2="400" stroke="#e8a0a0" stroke-width="1.5"/>
+<g fill="none" stroke="#1e40af" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"><path d="M130 120 C200 120 210 200 280 200 S360 120 420 140"/></g>
+<g font-size="20" font-weight="700" text-anchor="middle" fill="#fff">
+<circle cx="110" cy="120" r="40" fill="#1e40af"/><text x="110" y="127">Fragen</text>
+<circle cx="290" cy="200" r="40" fill="#1e40af"/><text x="290" y="207">Nutzen</text>
+</g>
+<g transform="translate(400 70)">
+<rect width="190" height="250" rx="6" fill="#ffffff" stroke="#1b2230" stroke-width="3"/>
+<path d="M0 0 h18 v250 h-18" fill="#1e40af"/>
+<g stroke="#c9d3e6" stroke-width="2"><path d="M34 40 h140 M34 64 h140 M34 88 h120 M34 112 h140"/></g>
+<rect x="28" y="140" width="150" height="88" rx="4" fill="#ffe45c"/>
+<text x="38" y="164" font-size="15" font-weight="700" fill="#1b2230">KI genutzt für:</text>
+<text x="38" y="186" font-size="15" fill="#1b2230">Gliederungsideen.</text>
+<text x="38" y="208" font-size="15" fill="#1b2230">Prompts liegen bei.</text>
+</g>
+<text x="495" y="352" font-size="22" font-weight="700" fill="#1e40af" text-anchor="middle">Angeben</text>
+</svg>

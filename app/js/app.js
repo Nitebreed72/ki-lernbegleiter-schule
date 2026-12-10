@@ -6,7 +6,7 @@
   'use strict';
 
   var APP = {
-    version: '0.1.0',
+    version: '0.2.0',
     stand: '10.12.2026',
     modell: 'Claude Opus 5.5',
     hersteller: 'Anthropic'
@@ -142,9 +142,11 @@
       karten.appendChild(blockKarte(b.nr, b.titel, b.motto, zaehle(b.selbsttest), '#/block/' + b.nr));
     });
     return [
-      el('h1', { text: 'KI sinnvoll nutzen, ohne sich selbst auszutricksen' }),
-      el('p', { class: 'einleitung', text: 'Acht kurze Blöcke zu KI im Schulalltag: wie Sprachmodelle arbeiten, wie du mit KI lernst statt abschreibst, was in der Schule gilt, wie du Antworten prüfst, deine Daten schützt, Fakes erkennst und Chatbots einordnest.' }),
-      el('p', { text: 'Fang mit Block 0 an, wenn du wissen willst, wo du stehst. Block 1 zuerst, danach in beliebiger Reihenfolge. Jeder Block dauert etwa 20 bis 30 Minuten.' }),
+      el('div', { class: 'start-kopf' }, [
+        el('h1', null, ['KI sinnvoll nutzen, ', el('span', { class: 'markiert', text: 'ohne sich selbst auszutricksen' })]),
+        el('p', { class: 'einleitung', text: 'Acht kurze Blöcke zu KI im Schulalltag: wie Sprachmodelle arbeiten, wie du mit KI lernst statt abschreibst, was in der Schule gilt, wie du Antworten prüfst, deine Daten schützt, Fakes erkennst und Chatbots einordnest.' }),
+        el('p', { text: 'Fang mit Block 0 an, wenn du wissen willst, wo du stehst. Block 1 zuerst, danach in beliebiger Reihenfolge. Jeder Block dauert etwa 20 bis 30 Minuten.' })
+      ]),
       karten,
       kasten('eltern', 'Für Eltern', [el('p', null, ['Jeder Block endet mit einem Elternhinweis und einer Gesprächsfrage. Überblick, Altersgrenzen der KI-Dienste und Hilfsangebote: ', el('a', { href: '#/eltern', text: 'Seite für Eltern' }), '.'])])
     ];
@@ -153,6 +155,7 @@
   function blockKarte(nr, titel, motto, z, href) {
     var anteil = z.gesamt ? Math.round(100 * z.gewusst / z.gesamt) : 0;
     return el('li', { class: 'karte' }, [
+      el('div', { class: 'karte-bild' }, [el('img', { src: 'bilder/block' + nr + '.svg', alt: '', width: '640', height: '400' })]),
       el('span', { class: 'nummer', text: 'Block ' + nr }),
       el('h3', null, [el('a', { href: href, text: titel })]),
       el('p', { class: 'motto', text: motto }),
@@ -167,10 +170,15 @@
     var b = blockNachNr(nr);
     if (!b) return ansichtNichtGefunden();
     var teile = [
-      el('p', { class: 'sekundaer', text: 'Block ' + b.nr + ' von ' + BLOECKE.length }),
-      el('h1', { text: b.titel }),
-      el('p', { class: 'motto', text: b.motto }),
-      el('p', { class: 'einleitung' }, [el('strong', { text: 'Ziel: ' }), b.lernziele])
+      el('div', { class: 'kopf' }, [
+        el('div', null, [
+          el('p', { class: 'sekundaer', text: 'Block ' + b.nr + ' von ' + BLOECKE.length }),
+          el('h1', { text: b.titel }),
+          el('p', { class: 'motto', text: b.motto }),
+          el('p', { class: 'einleitung' }, [el('strong', { text: 'Ziel: ' }), b.lernziele])
+        ]),
+        bild(b.nr, b.bild)
+      ])
     ];
     if (b.hinweis) teile.push(kasten('hinweis', 'Hinweis', [el('p', { text: b.hinweis })]));
     teile.push(el('h2', { text: 'Das Wichtigste' }));
@@ -186,7 +194,7 @@
     teile.push(el('h2', { text: 'Fachbegriffe' }));
     teile.push(begriffeTabelle(b.fachbegriffe));
     teile.push(el('h2', { text: 'Merksätze' }));
-    teile.push(el('ol', { class: 'merksaetze' }, b.merksaetze.map(function (m) { return el('li', { text: m }); })));
+    teile.push(el('ol', { class: 'merksaetze' }, b.merksaetze.map(function (m) { return el('li', null, [el('span', { text: m })]); })));
     teile.push(kasten('eltern', 'Elternhinweis', [el('p', { text: b.elternhinweis })]));
 
     var gelesenKnopf = el('button', { type: 'button', 'aria-pressed': fortschritt.gelesen(nr) ? 'true' : 'false', text: 'Als gelesen markieren' });
@@ -202,6 +210,10 @@
     ]));
     teile.push(blaettern(nr));
     return teile;
+  }
+
+  function bild(nr, alt) {
+    return el('figure', { class: 'bild' }, [el('img', { src: 'bilder/block' + nr + '.svg', alt: alt || '', width: '640', height: '400' })]);
   }
 
   function blaettern(nr) {
@@ -370,7 +382,7 @@
       el('tbody', null, B0.faehigkeiten.map(function (f) { return el('tr', null, [el('td', { text: f.name }), el('td', { text: f.worum }), el('td', { text: f.vertieft })]); }))
     ]);
     var seite = testSeite('Block 0: ' + B0.titel, B0.zweck, fragen, empfehlung, 0);
-    seite.splice(1, 0, el('p', { class: 'motto', text: B0.motto }), tabelle);
+    seite.splice(1, 0, el('p', { class: 'motto', text: B0.motto }), bild(0, B0.bild), tabelle);
     return seite;
   }
 
