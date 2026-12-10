@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Segoe UI, system-ui, Roboto, Arial, sans-serif"><defs><pattern id="karo" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d6dff0" stroke-width="1"/></pattern></defs><rect width="640" height="400" fill="#ffffff"/><rect width="640" height="400" fill="url(#karo)"/><line x1="40" y1="0" x2="40" y2="400" stroke="#e8a0a0" stroke-width="1.5"/>
+<g transform="translate(70 50)">
+<rect width="330" height="300" rx="16" fill="#ffffff" stroke="#1b2230" stroke-width="3"/>
+<path d="M0 46 h330" stroke="#1b2230" stroke-width="2"/><circle cx="24" cy="23" r="7" fill="#1e40af"/><text x="40" y="30" font-size="17" font-weight="600" fill="#1b2230">Chat</text>
+<rect x="40" y="80" width="270" height="110" rx="14" fill="#1e40af"/>
+<text x="58" y="114" font-size="18" fill="#fff">Hallo, ich bin</text>
+<rect x="178" y="96" width="104" height="26" rx="4" fill="#ffe45c"/><text x="230" y="115" font-size="16" font-weight="700" fill="#1b2230" text-anchor="middle">PERSON_1</text>
+<text x="58" y="150" font-size="18" fill="#fff">meine Nummer ist</text>
+<rect x="58" y="158" width="118" height="26" rx="4" fill="#ffe45c"/><text x="117" y="177" font-size="16" font-weight="700" fill="#1b2230" text-anchor="middle">TELEFON_1</text>
+</g>
+<g font-size="21" fill="#1b2230">
+<text x="440" y="130">Passwort</text><path d="M434 121 h96" stroke="#b91c1c" stroke-width="3.5"/>
+<text x="440" y="200">Adresse</text><path d="M434 191 h84" stroke="#b91c1c" stroke-width="3.5"/>
+<text x="440" y="270">Fotos von</text><text x="440" y="296">anderen</text><path d="M434 261 h98 M434 287 h86" stroke="#b91c1c" stroke-width="3.5"/>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Segoe UI, system-ui, Roboto, Arial, sans-serif"><defs><pattern id="karo" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d6dff0" stroke-width="1"/></pattern></defs><rect width="640" height="400" fill="#ffffff"/><rect width="640" height="400" fill="url(#karo)"/><line x1="40" y1="0" x2="40" y2="400" stroke="#e8a0a0" stroke-width="1.5"/>
+<g fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M90 80 L230 60 L370 80 L510 60 L510 330 L370 350 L230 330 L90 350 Z" fill="#ffffff"/>
+<path d="M230 60 V330 M370 80 V350" stroke-dasharray="6 8"/>
+<path d="M130 290 C180 240 200 270 250 220 S330 170 300 140" stroke="#1e40af" stroke-dasharray="2 10" stroke-width="4"/>
+</g>
+<g transform="translate(300 140)"><path d="M0 0 C-22 -30 -22 -58 0 -58 C22 -58 22 -30 0 0 Z" fill="#1e40af"/><circle cx="0" cy="-38" r="8" fill="#fff"/></g>
+<rect x="318" y="96" width="122" height="34" rx="6" fill="#ffe45c"/><text x="379" y="119" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2230">Du bist hier</text>
+<g font-size="17" font-weight="600" fill="#1b2230">
+<g transform="translate(110 112)"><rect width="124" height="30" rx="4" fill="#eef2ff" stroke="#1e40af" stroke-width="2"/><text x="62" y="21" text-anchor="middle">Entscheiden</text></g>
+<g transform="translate(380 190)"><rect width="124" height="30" rx="4" fill="#eef2ff" stroke="#1e40af" stroke-width="2"/><text x="62" y="21" text-anchor="middle">Beschreiben</text></g>
+<g transform="translate(110 186)"><rect width="124" height="30" rx="4" fill="#eef2ff" stroke="#1e40af" stroke-width="2"/><text x="62" y="21" text-anchor="middle">Beurteilen</text></g>
+<g transform="translate(366 266)"><rect width="136" height="30" rx="4" fill="#eef2ff" stroke="#1e40af" stroke-width="2"/><text x="68" y="21" text-anchor="middle">Verantworten</text></g>
+</g>
+<circle cx="130" cy="290" r="9" fill="#1b2230"/>
+</svg>
