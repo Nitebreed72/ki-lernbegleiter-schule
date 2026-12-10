@@ -11,7 +11,7 @@ Einzige fachliche Quelle für App, Lernfolien und Elternhandout. Was hier nicht 
 - **Einsatz:** Selbstlernen zu Hause. Eltern begleiten und unterstützen. Jeder Block endet mit einem Elternhinweis: worum es ging und welche Frage sich für ein Gespräch eignet.
 - **Format:** Block 0 zur Selbsteinschätzung, danach sieben Themen à etwa 20 bis 30 Minuten. Block 1 zuerst, die übrigen in beliebiger Reihenfolge.
 - **Werkzeugneutral:** Die App empfiehlt keinen bestimmten KI-Dienst. Sie spricht von „dem KI-Werkzeug, das du nutzen darfst“: von der Schule freigegeben oder mit Zustimmung der Eltern. Begründung in Block 5 und Abschnitt 1.
-- **Keine Inhalte aus anderen Projekten:** Keine Inhalte, Beispiele, Mottos oder Unterlagen einer Dienststelle oder Behörde.
+- **Keine Inhalte aus anderen Projekten:** Keine Inhalte, Beispiele, Mottos oder Unterlagen aus anderen Projekten des Auftraggebers.
 - **Ton:** klar, ernst in der Sache, trocken-humorvoll, nie herablassend. Humor nie auf Kosten von Personen und nie in der Sachaussage selbst. Kein Jugendsprech-Imitat.
 - **Datenschutz der App:** läuft offline, sendet nichts, speichert Fortschritt nur im Browser. Kein Export von Ergebnissen.
 
