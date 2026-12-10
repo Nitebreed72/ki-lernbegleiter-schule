@@ -6,7 +6,7 @@
   'use strict';
 
   var APP = {
-    version: '0.2.0',
+    version: '0.3.0',
     stand: '10.12.2026',
     modell: 'Claude Opus 5.5',
     hersteller: 'Anthropic'
@@ -132,114 +132,139 @@
     return el('a', { class: 'knopf', href: 'unterlagen/' + datei, target: '_blank', rel: 'noopener', text: text });
   }
 
-  /* ---------- Startseite ---------- */
 
-  function ansichtStart() {
-    var karten = el('ul', { class: 'karten' });
-    var z0 = zaehle(B0.fragen);
-    karten.appendChild(blockKarte(0, B0.titel, B0.motto, z0, '#/block/0'));
-    BLOECKE.forEach(function (b) {
-      karten.appendChild(blockKarte(b.nr, b.titel, b.motto, zaehle(b.selbsttest), '#/block/' + b.nr));
-    });
-    return [
-      el('div', { class: 'start-kopf' }, [
-        el('h1', null, ['KI sinnvoll nutzen, ', el('span', { class: 'markiert', text: 'ohne sich selbst auszutricksen' })]),
-        el('p', { class: 'einleitung', text: 'Acht kurze Blöcke zu KI im Schulalltag: wie Sprachmodelle arbeiten, wie du mit KI lernst statt abschreibst, was in der Schule gilt, wie du Antworten prüfst, deine Daten schützt, Fakes erkennst und Chatbots einordnest.' }),
-        el('p', { text: 'Fang mit Block 0 an, wenn du wissen willst, wo du stehst. Block 1 zuerst, danach in beliebiger Reihenfolge. Jeder Block dauert etwa 20 bis 30 Minuten.' })
-      ]),
-      karten,
-      kasten('eltern', 'Für Eltern', [el('p', null, ['Jeder Block endet mit einem Elternhinweis und einer Gesprächsfrage. Überblick, Altersgrenzen der KI-Dienste und Hilfsangebote: ', el('a', { href: '#/eltern', text: 'Seite für Eltern' }), '.'])])
-    ];
+  /* ---------- Chat-Bausteine ---------- */
+
+  var FARBEN = ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'];
+
+  function avatar(nr) { return el('span', { class: 'avatar ' + FARBEN[nr % 8], 'aria-hidden': 'true', text: String(nr) }); }
+
+  function du(text) {
+    return el('div', { class: 'zeile du' }, [el('div', { class: 'blase' }, [el('span', { class: 'absender', text: 'Du' }), text])]);
   }
 
-  function blockKarte(nr, titel, motto, z, href) {
-    var anteil = z.gesamt ? Math.round(100 * z.gewusst / z.gesamt) : 0;
-    return el('li', { class: 'karte' }, [
-      el('div', { class: 'karte-bild' }, [el('img', { src: 'bilder/block' + nr + '.svg', alt: '', width: '640', height: '400' })]),
-      el('span', { class: 'nummer', text: 'Block ' + nr }),
-      el('h3', null, [el('a', { href: href, text: titel })]),
-      el('p', { class: 'motto', text: motto }),
-      el('p', { class: 'sekundaer', text: z.gewusst + ' von ' + z.gesamt + ' Testfragen gewusst' + (nr && fortschritt.gelesen(nr) ? ' · gelesen' : '') }),
-      el('div', { class: 'balken', role: 'img', 'aria-label': anteil + ' Prozent gewusst' }, [el('span', { style: null })])
+  function lernapp(kinder, extraKlasse) {
+    return el('div', { class: 'zeile app' }, [el('div', { class: 'blase' + (extraKlasse ? ' ' + extraKlasse : '') },
+      [el('span', { class: 'absender', text: 'Lernapp' })].concat(kinder))]);
+  }
+
+  function systemhinweis(text, art) {
+    return el('p', { class: 'system' + (art ? ' system-' + art : '') }, [text]);
+  }
+
+  function stempel() { return el('span', { class: 'stempel', 'aria-hidden': 'true', text: 'Merken' }); }
+
+  function chatkopf(nr, titel, unterzeile) {
+    return el('header', { class: 'chatkopf' }, [
+      el('a', { class: 'zurueck', href: '#/', text: '← Übersicht' }),
+      avatar(nr),
+      el('div', null, [el('h1', { text: titel }), el('p', { class: 'unterzeile', text: unterzeile })])
     ]);
-  }
-
-  /* ---------- Blockseite ---------- */
-
-  function ansichtBlock(nr) {
-    var b = blockNachNr(nr);
-    if (!b) return ansichtNichtGefunden();
-    var teile = [
-      el('div', { class: 'kopf' }, [
-        el('div', null, [
-          el('p', { class: 'sekundaer', text: 'Block ' + b.nr + ' von ' + BLOECKE.length }),
-          el('h1', { text: b.titel }),
-          el('p', { class: 'motto', text: b.motto }),
-          el('p', { class: 'einleitung' }, [el('strong', { text: 'Ziel: ' }), b.lernziele])
-        ]),
-        bild(b.nr, b.bild)
-      ])
-    ];
-    if (b.hinweis) teile.push(kasten('hinweis', 'Hinweis', [el('p', { text: b.hinweis })]));
-    teile.push(el('h2', { text: 'Das Wichtigste' }));
-    teile.push(el('ul', { class: 'inhaltsliste' }, b.kurzinhalt.map(function (k) {
-      return el('li', null, [k.text, etikett(k.kennzeichnung)]);
-    })));
-    teile.push(el('p', { class: 'sekundaer', text: 'Fakt: belegbar, Quelle siehe „Über“. Einschätzung: begründete Meinung der Autoren.' }));
-    if (b.vorlagen) {
-      teile.push(el('h2', { text: 'Lern-Vorlagen' }));
-      teile.push(el('p', null, ['Zum Kopieren oder im ', el('a', { href: '#/baukasten', text: 'Frage-Baukasten' }), ' einfügen. Eckige Klammern durch deine Angaben ersetzen.']));
-      teile.push(vorlagenListe(b.vorlagen));
-    }
-    teile.push(el('h2', { text: 'Fachbegriffe' }));
-    teile.push(begriffeTabelle(b.fachbegriffe));
-    teile.push(el('h2', { text: 'Merksätze' }));
-    teile.push(el('ol', { class: 'merksaetze' }, b.merksaetze.map(function (m) { return el('li', null, [el('span', { text: m })]); })));
-    teile.push(kasten('eltern', 'Elternhinweis', [el('p', { text: b.elternhinweis })]));
-
-    var gelesenKnopf = el('button', { type: 'button', 'aria-pressed': fortschritt.gelesen(nr) ? 'true' : 'false', text: 'Als gelesen markieren' });
-    gelesenKnopf.addEventListener('click', function () {
-      var neu = !fortschritt.gelesen(nr);
-      fortschritt.setzeGelesen(nr, neu);
-      gelesenKnopf.setAttribute('aria-pressed', neu ? 'true' : 'false');
-    });
-    teile.push(el('div', { class: 'werkzeugleiste' }, [
-      el('a', { class: 'knopf primaer', href: '#/block/' + nr + '/selbsttest', text: 'Selbsttest (' + b.selbsttest.length + ' Fragen)' }),
-      unterlagenLink('Block_' + zweistellig(nr) + '_Lernfolien.pdf', 'Lernfolien (PDF)'),
-      gelesenKnopf
-    ]));
-    teile.push(blaettern(nr));
-    return teile;
   }
 
   function bild(nr, alt) {
     return el('figure', { class: 'bild' }, [el('img', { src: 'bilder/block' + nr + '.svg', alt: alt || '', width: '640', height: '400' })]);
   }
 
+  /* ---------- Chatliste in der Seitenleiste ---------- */
+
+  function chatlisteFuellen(aktiv) {
+    var liste = document.getElementById('chatliste');
+    var eintraege = [{ nr: 0, titel: B0.titel, motto: B0.motto, fragen: B0.fragen }].concat(BLOECKE.map(function (b) {
+      return { nr: b.nr, titel: b.titel, motto: b.motto, fragen: b.selbsttest };
+    }));
+    liste.replaceChildren.apply(liste, eintraege.map(function (e) {
+      var z = zaehle(e.fragen);
+      var fertig = z.gewusst === z.gesamt && z.gesamt > 0;
+      var a = el('a', { href: '#/block/' + e.nr, class: 'eintrag', 'aria-current': aktiv === e.nr ? 'page' : null }, [
+        avatar(e.nr),
+        el('span', { class: 'eintrag-text' }, [el('span', { class: 'eintrag-titel', text: e.titel }), el('span', { class: 'eintrag-motto', text: e.motto })]),
+        el('span', { class: 'zaehler' + (fertig ? ' fertig' : ''), title: z.gewusst + ' von ' + z.gesamt + ' Testfragen gewusst', text: z.gewusst + '/' + z.gesamt })
+      ]);
+      return el('li', null, [a]);
+    }));
+  }
+
+  /* ---------- Startseite ---------- */
+
+  function ansichtStart() {
+    return [
+      el('header', { class: 'chatkopf' }, [el('span', { class: 'avatar f0', 'aria-hidden': 'true', text: 'KI' }), el('div', null, [el('h1', { text: 'KI Lernapp' }), el('p', { class: 'unterzeile', text: 'Offline · sendet nichts · keine Noten' })])]),
+      el('div', { class: 'verlauf' }, [
+        systemhinweis('Diese App enthält keine KI. Alle Antworten sind vorab geschrieben und geprüft.'),
+        lernapp([el('p', { text: 'Hallo. Hier lernst du in acht kurzen Blöcken, KI sinnvoll zu nutzen, ohne dich selbst auszutricksen: wie Sprachmodelle arbeiten, wie du mit KI lernst statt abschreibst, was in der Schule gilt, wie du Antworten prüfst, deine Daten schützt, Fakes erkennst und Chatbots einordnest.' })]),
+        lernapp([el('p', { text: 'Fang mit Block 0 an, wenn du wissen willst, wo du stehst. Block 1 zuerst, danach in beliebiger Reihenfolge. Jeder Block dauert etwa 20 bis 30 Minuten.' }),
+          el('div', { class: 'schnellantworten' }, [el('a', { class: 'knopf primaer', href: '#/block/0', text: 'Mit Block 0 starten' }), el('a', { class: 'knopf', href: '#/block/1', text: 'Direkt zu Block 1' })])]),
+        lernapp([el('p', null, ['Für deine Eltern gibt es eine eigene Seite mit Gesprächsfragen, Altersgrenzen der KI-Dienste und Hilfsangeboten: ', el('a', { href: '#/eltern', text: 'Für Eltern' }), '.'])])
+      ])
+    ];
+  }
+
+  /* ---------- Blockseite als Chat ---------- */
+
+  function ansichtBlock(nr) {
+    var b = blockNachNr(nr);
+    if (!b) return ansichtNichtGefunden();
+    var v = [
+      systemhinweis('Ziel: ' + b.lernziele),
+      lernapp([bild(b.nr, b.bild)], 'blase-bild')
+    ];
+    if (b.hinweis) v.push(systemhinweis(b.hinweis, 'hinweis'));
+    b.kurzinhalt.forEach(function (k) {
+      if (k.frage) v.push(du(k.frage));
+      v.push(lernapp([el('p', { text: k.text }), etikett(k.kennzeichnung)]));
+    });
+    if (b.vorlagen) {
+      v.push(systemhinweis('Lern-Vorlagen zum Kopieren. Eckige Klammern durch deine Angaben ersetzen.'));
+      b.vorlagen.forEach(function (vo) {
+        var status = el('span', { class: 'sekundaer', role: 'status' });
+        v.push(lernapp([el('p', { class: 'vorlage-titel', text: vo.id + ' ' + vo.titel }), el('p', { class: 'vorlage-text', text: vo.text }),
+          el('div', { class: 'werkzeugleiste' }, [el('button', { type: 'button', text: 'Kopieren', onclick: function () { kopieren(vo.text, status, null); } }), status])]));
+      });
+    }
+    v.push(du('Welche Fachbegriffe brauche ich?'));
+    v.push(lernapp([begriffeTabelle(b.fachbegriffe)], 'blase-breit'));
+    v.push(du('Was nehme ich mit?'));
+    b.merksaetze.forEach(function (m, i) {
+      v.push(lernapp([el('p', { class: 'merksatz' }, [el('strong', { text: (i + 1) + '. ' }), m]), i === 0 ? stempel() : null], 'blase-merksatz'));
+    });
+    v.push(du('Und was sage ich meinen Eltern?'));
+    v.push(lernapp([el('p', { class: 'eltern-titel', text: 'Für deine Eltern' }), el('p', { text: b.elternhinweis })], 'blase-eltern'));
+    v.push(systemhinweis('Fakt: belegbar, Quellen unter „Über“. Einschätzung: begründete Meinung der Autoren.'));
+
+    var gelesen = el('button', { type: 'button', 'aria-pressed': fortschritt.gelesen(nr) ? 'true' : 'false', text: 'Gelesen' });
+    gelesen.addEventListener('click', function () {
+      var neu = !fortschritt.gelesen(nr);
+      fortschritt.setzeGelesen(nr, neu);
+      gelesen.setAttribute('aria-pressed', neu ? 'true' : 'false');
+    });
+    return [
+      chatkopf(b.nr, b.titel, b.motto),
+      el('div', { class: 'verlauf' }, v),
+      el('div', { class: 'eingabeleiste' }, [
+        el('a', { class: 'knopf primaer', href: '#/block/' + nr + '/selbsttest', text: 'Selbsttest (' + b.selbsttest.length + ' Fragen)' }),
+        unterlagenLink('Block_' + zweistellig(nr) + '_Lernfolien.pdf', 'Lernfolien (PDF)'),
+        gelesen,
+        blaettern(nr)
+      ])
+    ];
+  }
+
   function blaettern(nr) {
-    var vor = nr > 0 ? el('a', { href: '#/block/' + (nr - 1), text: '← Block ' + (nr - 1) }) : el('span');
-    var nach = blockNachNr(nr + 1) ? el('a', { href: '#/block/' + (nr + 1), text: 'Block ' + (nr + 1) + ' →' }) : el('a', { href: '#/', text: 'Zum Lernpfad' });
-    return el('nav', { class: 'blaettern', 'aria-label': 'Blättern' }, [vor, nach]);
+    var max = BLOECKE.length;
+    return el('span', { class: 'blaettern' }, [
+      nr > 0 ? el('a', { class: 'knopf', href: '#/block/' + (nr - 1), 'aria-label': 'Block ' + (nr - 1), text: '←' }) : null,
+      nr < max ? el('a', { class: 'knopf', href: '#/block/' + (nr + 1), 'aria-label': 'Block ' + (nr + 1), text: '→' }) : null
+    ]);
   }
 
   function begriffeTabelle(liste) {
     return el('table', null, [
-      el('thead', null, [el('tr', null, [el('th', { text: 'Deutsch' }), el('th', { text: 'Englisch' }), el('th', { text: 'Bedeutung' })])]),
+      el('thead', null, [el('tr', null, [el('th', { text: 'Deutsch' }), el('th', { text: 'English' }), el('th', { text: 'Bedeutung' })])]),
       el('tbody', null, liste.map(function (f) {
         return el('tr', null, [el('td', { text: f.de }), el('td', { lang: 'en', text: f.en }), el('td', { text: f.erklaerung })]);
       }))
     ]);
-  }
-
-  function vorlagenListe(vorlagen) {
-    return el('div', null, vorlagen.map(function (v) {
-      var status = el('span', { class: 'sekundaer', role: 'status' });
-      var text = el('p', { class: 'vorschau', text: v.text });
-      return el('div', { class: 'kasten' }, [
-        el('p', { class: 'kasten-titel', text: v.id + ' ' + v.titel }), text,
-        el('div', { class: 'werkzeugleiste' }, [el('button', { type: 'button', text: 'Kopieren', onclick: function () { kopieren(v.text, status, null); } }), status])
-      ]);
-    }));
   }
 
   /* ---------- Selbsttest und Block 0 ---------- */
@@ -256,15 +281,14 @@
       var zaehler = el('p', { class: 'sekundaer', id: zaehlerId, 'aria-live': 'polite' });
       var eigene = el('p');
       var abgleich = el('div', { class: 'abgleich', role: 'status' });
+      var duZeile = du(eigene);
       var loesung = el('div', { id: loesungId, hidden: true }, [
-        el('div', { class: 'vergleich' }, [
-          el('div', null, [el('p', { class: 'vergleich-titel', text: 'Deine Antwort' }), eigene]),
-          el('div', { class: 'loesung' }, [el('p', { class: 'vergleich-titel', text: 'Lösung' }), el('p', { text: f.loesung })])
-        ]), abgleich
+        duZeile,
+        lernapp([el('p', { class: 'vergleich-titel', text: 'Lösung' }), el('p', { text: f.loesung }), abgleich])
       ]);
       var aufdecken = el('button', { type: 'button', class: 'primaer', 'aria-controls': loesungId, text: 'Mit Lösung vergleichen' });
       var weissNicht = el('button', { type: 'button', 'aria-controls': loesungId, text: 'Weiß ich nicht' });
-      var bewertung = el('div', { class: 'werkzeugleiste', role: 'group', 'aria-label': 'Selbsteinschätzung', hidden: true });
+      var bewertung = el('div', { class: 'schnellantworten', role: 'group', 'aria-label': 'Selbsteinschätzung', hidden: true });
       var status = el('span', { class: 'frage-status' });
       var rueckfrage = el('p', { class: 'sekundaer', role: 'status' });
       var stufe = null, bestaetigt = false;
@@ -314,12 +338,16 @@
       aufdecken.addEventListener('click', function () { if (A.plausibel(feld.value, f.frage, f.loesung).ok) zeigen(feld.value.trim(), false); });
       weissNicht.addEventListener('click', function () { zeigen('', true); setze('nicht_gewusst'); });
       pruefen(); aktualisieren();
-      return el('li', { class: 'frage' }, [
-        el('div', { class: 'frage-kopf' }, [el('p', { class: 'frage-text', text: (index + 1) + '. ' + f.frage }), status]),
+      var composer = el('div', { class: 'composer' }, [
         el('label', { for: feldId }, ['Deine Antwort ', el('span', { class: 'sekundaer', text: '(wird nicht gespeichert)' })]),
         feld, zaehler,
-        el('div', { class: 'werkzeugleiste' }, [aufdecken, weissNicht]),
-        loesung, bewertung, rueckfrage
+        el('div', { class: 'werkzeugleiste' }, [aufdecken, weissNicht])
+      ]);
+      aufdecken.addEventListener('click', function () { if (!loesung.hidden) composer.hidden = true; });
+      weissNicht.addEventListener('click', function () { composer.hidden = true; });
+      return el('li', { class: 'frage' }, [
+        lernapp([el('p', { class: 'frage-text', text: (index + 1) + '. ' + f.frage }), status]),
+        composer, loesung, bewertung, rueckfrage
       ]);
     }
     function aufbauen() {
@@ -330,13 +358,14 @@
     return { element: liste, aufbauen: aufbauen };
   }
 
-  function testSeite(titel, einleitung, fragen, zusatz, nr) {
-    var auswertung = el('p', { class: 'auswertung', role: 'status', 'aria-live': 'polite' });
+  function testSeite(nr, titel, unterzeile, einleitung, fragen, vorher, zusatz) {
+    var auswertung = el('p', { class: 'system', role: 'status', 'aria-live': 'polite' });
     var zusatzFeld = el('div');
     function auswerten() {
       var z = zaehle(fragen);
       auswertung.textContent = z.gewusst + ' von ' + z.gesamt + ' gewusst, ' + z.nicht + ' nicht gewusst, ' + z.offen + ' offen.';
       if (zusatz) zusatz(zusatzFeld);
+      chatlisteFuellen(nr);
     }
     var liste = fragenListe(fragen, auswerten);
     var reset = el('button', { type: 'button', text: 'Ergebnis zurücksetzen', onclick: function () {
@@ -344,47 +373,48 @@
       liste.aufbauen();
     } });
     return [
-      el('h1', { text: titel }),
-      el('p', { text: einleitung }),
-      el('div', { class: 'werkzeugleiste' }, [reset]),
-      auswertung, liste.element, zusatzFeld, blaettern(nr)
+      chatkopf(nr, titel, unterzeile),
+      el('div', { class: 'verlauf' }, (vorher || []).concat([
+        lernapp([el('p', { text: einleitung })]),
+        liste.element, zusatzFeld, auswertung
+      ])),
+      el('div', { class: 'eingabeleiste' }, [
+        nr > 0 ? el('a', { class: 'knopf', href: '#/block/' + nr, text: 'Zurück zum Block' }) : null,
+        reset, blaettern(nr)
+      ])
     ];
   }
 
   function ansichtSelbsttest(nr) {
     var b = blockNachNr(nr);
     if (!b) return ansichtNichtGefunden();
-    return testSeite('Selbsttest: ' + b.titel,
-      'Erst eine eigene Antwort schreiben, dann mit der Lösung vergleichen. Deine Antwort wird nicht gespeichert, nur deine Einschätzung „gewusst“ oder „nicht gewusst“ bleibt in diesem Browser. Keine Noten.',
-      b.selbsttest, null, nr);
+    return testSeite(nr, 'Selbsttest: ' + b.titel, b.motto,
+      'Ich frage, du antwortest. Erst eine eigene Antwort schreiben, dann mit der Lösung vergleichen. Deine Antwort wird nicht gespeichert, nur deine Einschätzung „gewusst“ oder „nicht gewusst“. Keine Noten.',
+      b.selbsttest, null, null);
   }
 
   function ansichtBlock0() {
     var fragen = B0.fragen;
     function empfehlung(feld) {
-      var kinder = [el('h2', { text: 'Deine Auswertung' })];
       var offen = zaehle(fragen).offen;
-      if (offen) { kinder.push(el('p', { class: 'sekundaer', text: 'Noch ' + offen + ' Fragen offen. Die Empfehlung erscheint, wenn alle beantwortet sind.' })); }
-      else {
-        var empf = [];
-        B0.faehigkeiten.forEach(function (fa) {
-          var eigene = fragen.filter(function (f) { return f.faehigkeit === fa.name; });
-          var z = zaehle(eigene);
-          kinder.push(el('p', null, [el('strong', { text: fa.name + ': ' }), z.gewusst + ' von ' + z.gesamt + ' gewusst.']));
-          if (z.gewusst <= Math.floor(z.gesamt / 2)) empf.push(fa.name + ': ' + fa.vertieft);
-        });
-        kinder.push(el('p', { text: empf.length ? 'Lohnt sich besonders: ' + empf.join(' · ') + '.' : 'Überall solide. Fang trotzdem mit Block 1 an, dann in der Reihenfolge, die dich interessiert.' }));
-      }
-      feld.replaceChildren.apply(feld, kinder);
+      if (offen) { feld.replaceChildren(systemhinweis('Noch ' + offen + ' Fragen offen. Die Empfehlung kommt, wenn alle beantwortet sind.')); return; }
+      var zeilen = [], empf = [];
+      B0.faehigkeiten.forEach(function (fa) {
+        var z = zaehle(fragen.filter(function (f) { return f.faehigkeit === fa.name; }));
+        zeilen.push(el('p', null, [el('strong', { text: fa.name + ': ' }), z.gewusst + ' von ' + z.gesamt + ' gewusst.']));
+        if (z.gewusst <= Math.floor(z.gesamt / 2)) empf.push(fa.name + ': ' + fa.vertieft);
+      });
+      zeilen.push(el('p', { text: empf.length ? 'Lohnt sich besonders: ' + empf.join(' · ') + '.' : 'Überall solide. Fang trotzdem mit Block 1 an, dann in der Reihenfolge, die dich interessiert.' }));
+      feld.replaceChildren(du('Und, wo stehe ich?'), lernapp(zeilen));
     }
     var tabelle = el('table', null, [
       el('thead', null, [el('tr', null, [el('th', { text: 'Fähigkeit' }), el('th', { text: 'Worum es geht' }), el('th', { text: 'Vertieft in' })])]),
       el('tbody', null, B0.faehigkeiten.map(function (f) { return el('tr', null, [el('td', { text: f.name }), el('td', { text: f.worum }), el('td', { text: f.vertieft })]); }))
     ]);
-    var seite = testSeite('Block 0: ' + B0.titel, B0.zweck, fragen, empfehlung, 0);
-    seite.splice(1, 0, el('p', { class: 'motto', text: B0.motto }), bild(0, B0.bild), tabelle);
-    return seite;
+    return testSeite(0, 'Block 0: ' + B0.titel, B0.motto, B0.zweck, fragen,
+      [lernapp([bild(0, B0.bild)], 'blase-bild'), lernapp([el('p', { text: 'Vier Fähigkeiten, je zwei Fragen:' }), tabelle], 'blase-breit')], empfehlung);
   }
+
 
   /* ---------- Frage-Baukasten ---------- */
 
@@ -668,13 +698,14 @@
     return [el('h1', { text: 'Seite nicht gefunden' }), el('p', null, [el('a', { href: '#/', text: 'Zum Lernpfad' })])];
   }
 
+
   /* ---------- Routing ---------- */
 
   var ROUTEN = [
-    { muster: /^\/?$/, ansicht: ansichtStart, nav: '#/' },
-    { muster: /^\/block\/0(?:\/selbsttest)?$/, ansicht: ansichtBlock0, nav: '#/' },
-    { muster: /^\/block\/(\d+)$/, ansicht: function (m) { return ansichtBlock(Number(m[1])); }, nav: '#/' },
-    { muster: /^\/block\/(\d+)\/selbsttest$/, ansicht: function (m) { return ansichtSelbsttest(Number(m[1])); }, nav: '#/' },
+    { muster: /^\/?$/, ansicht: ansichtStart, start: true, chat: true },
+    { muster: /^\/block\/0(?:\/selbsttest)?$/, ansicht: ansichtBlock0, block: 0, chat: true },
+    { muster: /^\/block\/(\d+)$/, ansicht: function (m) { return ansichtBlock(Number(m[1])); }, block: 'm', chat: true },
+    { muster: /^\/block\/(\d+)\/selbsttest$/, ansicht: function (m) { return ansichtSelbsttest(Number(m[1])); }, block: 'm', chat: true },
     { muster: /^\/baukasten$/, ansicht: ansichtBaukasten, nav: '#/baukasten' },
     { muster: /^\/werkzeuge$/, ansicht: ansichtWerkzeuge, nav: '#/werkzeuge' },
     { muster: /^\/werkzeuge\/datenschutz$/, ansicht: ansichtDatenschutz, nav: '#/werkzeuge' },
@@ -693,25 +724,24 @@
     for (var i = 0; i < ROUTEN.length; i++) { m = ROUTEN[i].muster.exec(pfad); if (m) { treffer = ROUTEN[i]; break; } }
     if (aufraeumen) { aufraeumen(); aufraeumen = null; }
     var knoten = (treffer ? treffer.ansicht(m) : ansichtNichtGefunden()).filter(function (k) { return k; });
+    if (!(treffer && treffer.chat)) knoten = [el('div', { class: 'seite' }, [el('a', { class: 'zurueck', href: '#/', text: '← Übersicht' })].concat(knoten))];
     main.replaceChildren.apply(main, knoten);
-    // Fortschrittsbalken nachträglich setzen (style-Attribut per CSSOM, CSP-konform)
-    main.querySelectorAll('.balken').forEach(function (b) {
-      var p = /(\d+) Prozent/.exec(b.getAttribute('aria-label') || '');
-      b.firstChild.style.width = (p ? p[1] : 0) + '%';
-    });
+    document.body.classList.toggle('ist-start', !!(treffer && treffer.start));
+    var aktivBlock = treffer && treffer.block !== undefined ? (treffer.block === 'm' ? Number(m[1]) : treffer.block) : null;
+    chatlisteFuellen(aktivBlock);
     var h1 = main.querySelector('h1');
     document.title = (h1 ? h1.textContent + ' · ' : '') + 'KI Lernapp';
     var nav = treffer ? treffer.nav : null;
-    document.querySelectorAll('.hauptnavigation a').forEach(function (a) {
+    document.querySelectorAll('.leiste-nav a').forEach(function (a) {
       if (a.getAttribute('href') === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    window.scrollTo(0, 0);
+    main.scrollTop = 0; window.scrollTo(0, 0);
     if (zeigen.schonGezeigt) main.focus();
     zeigen.schonGezeigt = true;
   }
 
   document.getElementById('ki-kurzvermerk').textContent =
-    'KI Lernapp ' + APP.version + ' · Mit KI-Unterstützung erstellt (' + APP.modell + ', ' + APP.hersteller + '), ' + APP.stand;
+    'Version ' + APP.version + ' · Mit KI-Unterstützung erstellt (' + APP.modell + ', ' + APP.hersteller + '), ' + APP.stand;
   document.getElementById('sprunglink').addEventListener('click', function (e) { e.preventDefault(); document.getElementById('inhalt').focus(); });
   window.addEventListener('hashchange', zeigen);
   window.addEventListener('pagehide', function () {

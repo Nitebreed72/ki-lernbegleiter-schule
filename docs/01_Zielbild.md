@@ -1,6 +1,6 @@
 # Zielbild
 
-Stand 10.12.2026, App-Version 0.1.0.
+Stand 10.12.2026, App-Version 0.3.0.
 
 ## Zweck
 
@@ -22,7 +22,7 @@ Jugendliche ab 15 lernen zu Hause, KI sinnvoll, ehrlich und sicher zu nutzen: ve
 - Einzelplatz: ein Rechner, Start per Doppelklick auf `app/index.html` (`file://`), keine Installation, kein Team-Betrieb.
 - Daten als `.js`-Datei, erzeugt aus der Inhaltsbasis (`werkzeuge/daten_erzeugen.py`). Fortschritt in `localStorage` (Präfix `ki-lernapp:`), kein Login, kein Server.
 - Titel „KI Lernapp“, neue Mottos, englische Fachbegriffe je Block und Glossar, Lernfolien je Block und Elternhandout als PDF (`werkzeuge/unterlagen_erzeugen.js`).
-- Neutrales Design ohne Bezug zu einer Organisation.
+- Neutrales Design ohne Bezug zu einer Organisation. Gestaltung „Chatverlauf“ (Entscheidung 10.12.2026): Blockliste links wie eine Chatliste, jeder Block als Gespräch zwischen „Du“ und „Lernapp“, Etiketten Fakt/Einschätzung, Stempel „Merken“. Lernfolien im selben Stil, nur flächige Farben (keine Farbverläufe, weil manche PDF-Betrachter sie dunkel darstellen).
 
 ## Funktionen
 
@@ -43,4 +43,4 @@ Jugendliche ab 15 lernen zu Hause, KI sinnvoll, ehrlich und sicher zu nutzen: ve
 
 ## Nicht-Ziele
 
-Keine KI im Programm, kein Chat, kein Login, keine Erfassung von Ergebnissen, keine Bewertung von Personen, keine Produktempfehlung.
+Keine KI im Programm, kein echter Chat (die Chat-Darstellung besteht aus vorab geschriebenen Texten der Inhaltsbasis), kein Login, keine Erfassung von Ergebnissen, keine Bewertung von Personen, keine Produktempfehlung.

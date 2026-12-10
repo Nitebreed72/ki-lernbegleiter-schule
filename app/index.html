@@ -8,28 +8,33 @@
 <title>KI Lernapp</title>
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body>
+<body class="ist-start">
 <a class="sprunglink" href="#inhalt" id="sprunglink">Zum Inhalt springen</a>
-<header class="titelleiste">
-  <a class="marke" href="#/"><span class="marke-zeichen" aria-hidden="true">KI</span><span class="marke-text">Lernapp</span></a>
-  <nav class="hauptnavigation" aria-label="Hauptnavigation">
-    <ul>
-      <li><a href="#/">Lernpfad</a></li>
-      <li><a href="#/baukasten">Frage-Baukasten</a></li>
-      <li><a href="#/werkzeuge">Werkzeuge</a></li>
-      <li><a href="#/glossar">Glossar</a></li>
-      <li><a href="#/eltern">Für Eltern</a></li>
-      <li><a href="#/ueber">Über</a></li>
-    </ul>
-  </nav>
-</header>
-<main id="inhalt" tabindex="-1">
-  <noscript><p>Diese App braucht JavaScript. Sie lädt nichts aus dem Internet und sendet keine Daten.</p></noscript>
-</main>
-<footer class="fusszeile">
-  <p id="ki-kurzvermerk"></p>
-  <p>Läuft offline. Sendet nichts. Dein Fortschritt bleibt in diesem Browser.</p>
-</footer>
+<div class="rahmen">
+  <aside class="seitenleiste">
+    <div class="leiste-kopf">
+      <a class="logo" href="#/">KI Lernapp</a>
+      <span class="abzeichen" title="Die App lädt nichts aus dem Internet und sendet nichts.">Offline</span>
+    </div>
+    <nav class="leiste-nav" aria-label="Hauptnavigation">
+      <a href="#/baukasten">Frage-Baukasten</a>
+      <a href="#/werkzeuge">Werkzeuge</a>
+      <a href="#/glossar">Glossar</a>
+      <a href="#/eltern">Für Eltern</a>
+      <a href="#/ueber">Über</a>
+    </nav>
+    <nav class="chats" aria-label="Blöcke">
+      <ul id="chatliste"></ul>
+    </nav>
+    <footer class="leiste-fuss">
+      <p>Läuft offline. Sendet nichts. Dein Fortschritt bleibt in diesem Browser.</p>
+      <p id="ki-kurzvermerk"></p>
+    </footer>
+  </aside>
+  <main id="inhalt" tabindex="-1">
+    <noscript><p>Diese App braucht JavaScript. Sie lädt nichts aus dem Internet und sendet keine Daten.</p></noscript>
+  </main>
+</div>
 <script src="daten/inhalt.js"></script>
 <script src="js/platzhalter-logik.js"></script>
 <script src="js/antwortpruefung.js"></script>

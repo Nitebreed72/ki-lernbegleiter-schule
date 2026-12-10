@@ -21,66 +21,95 @@ const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g,
 const zwei = n => (n < 10 ? '0' : '') + n;
 const quelle = s => String(s || '').replace(/\bQ(\d+)\b/g, 'Quelle $1');
 
+// Nur flächige Farben: keine Verläufe, keine Transparenz, keine Schatten.
+// Manche PDF-Betrachter stellen Verläufe mit transparenten Stopps dunkel dar (Fehler in 0.2: Merksatz 3).
+const FARBE = { grund: '#e9ecf3', text: '#161a2b', text2: '#59607a', du: '#4f3fe0', dunkel: '#161a2b', linie: '#d5dae6',
+  fakt: '#0a7a4b', einsch: '#8a5a00', einschRand: '#c9a03a', stempel: '#d1193f', hinweis: '#fff6d1', eltern: '#e8f6ef' };
+const AVATAR = ['#161a2b', '#4f3fe0', '#9a5b00', '#c8173c', '#0a7a4b', '#0369a1', '#b93c0b', '#6d32d9'];
+
 const CSS_GRUND = `
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, Roboto, Arial, sans-serif; color: #1d2433; }
-  .marke { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
-  .zeichen { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: #1e40af; color: #fff; font-size: 13px; }
-  .fakt, .einsch { font-size: .62em; padding: 1px 7px; border-radius: 99px; border: 1.5px solid; white-space: nowrap; margin-left: 6px; vertical-align: .15em; }
-  .fakt { color: #1e40af; background: #eef2ff; } .einsch { color: #4b5565; border-style: dashed !important; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, Roboto, Arial, sans-serif; color: ${FARBE.text}; }
+  .marke { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
+  .zeichen { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: ${FARBE.dunkel}; color: #fff; font-size: 12px; }
+  .fakt, .einsch { display: inline-block; font-size: 14px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 0 9px; border-radius: 99px; border: 2px solid; margin-top: 5px; font-size: 12.5px; }
+  .fakt { color: ${FARBE.fakt}; border-color: ${FARBE.fakt}; } .einsch { color: ${FARBE.einsch}; border-color: ${FARBE.einschRand}; border-style: dashed; }
 `;
 
 function etikett(k) {
   if (!k) return '';
-  return `<span class="${/^Fakt/.test(k) ? 'fakt' : 'einsch'}">${esc(quelle(k))}</span>`;
+  return `<br><span class="${/^Fakt/.test(k) ? 'fakt' : 'einsch'}">${esc(quelle(k))}</span>`;
 }
 
-function folie(inhalt, nr, gesamt, blockNr) {
-  return `<section class="folie">${inhalt}<footer><span class="marke"><span class="zeichen">KI</span>Lernapp</span><span>Block ${blockNr} · ${nr}/${gesamt}</span></footer></section>`;
+const du = t => `<div class="z du"><div class="b"><span class="abs">Du</span>${esc(t)}</div></div>`;
+const app = (inhalt, kl) => `<div class="z app"><div class="b ${kl || ''}"><span class="abs">Lernapp</span>${inhalt}</div></div>`;
+const sys = (t, kl) => `<p class="sys ${kl || ''}">${esc(t)}</p>`;
+
+function folie(inhalt, b, dunkel, teilbar) {
+  return `<section class="folie${dunkel ? ' dunkel' : ''}${teilbar ? ' teilbar' : ''}">${inhalt}<footer><span class="marke"><span class="zeichen">KI</span>Lernapp</span><span>Block ${b.nr} · ${esc(b.titel)} · <span class="seitennr"></span></span></footer></section>`;
+}
+
+function kopf(b, was) {
+  return `<header class="kopf"><span class="av" style="background:${AVATAR[b.nr % 8]}">${b.nr}</span><div><p class="was">${esc(was)}</p><p class="tt">${esc(b.titel)}</p></div></header>`;
 }
 
 function lernfolien(b) {
   const f = [];
-  f.push(`<div class="titel"><div><p class="nr">Block ${b.nr}</p><h1>${esc(b.titel)}</h1><p class="motto">${esc(b.motto)}</p></div><img class="titelbild" src="${bildUri(b.nr)}" alt=""></div>`);
-  f.push(`<h2>Darum geht es</h2><p class="gross">${esc(b.lernziele)}</p>${b.hinweis ? `<div class="hinweis">${esc(b.hinweis)}</div>` : ''}`);
-  f.push(`<h2>Auf einen Blick</h2><div class="blick"><img src="${bildUri(b.nr)}" alt="${esc(b.bild)}"><p>${esc(b.bild)}</p></div>`);
-  for (let i = 0; i < b.kurzinhalt.length; i += 2) {
-    const teil = b.kurzinhalt.slice(i, i + 2);
-    f.push(`<h2>Das Wichtigste${b.kurzinhalt.length > 2 ? ` (${i / 2 + 1}/${Math.ceil(b.kurzinhalt.length / 2)})` : ''}</h2><ul>${teil.map(k => `<li>${esc(k.text)}${etikett(k.kennzeichnung)}</li>`).join('')}</ul>`);
-  }
+  f.push({ dunkel: true, html: `<div class="titel"><div><p class="nr"><span class="av" style="background:${AVATAR[b.nr % 8]}">${b.nr}</span>Block ${b.nr}</p><h1>${esc(b.titel)}</h1><div class="motto">${esc(b.motto)}</div></div><div class="titelbild"><img src="${bildUri(b.nr)}" alt=""></div></div>` });
+  f.push({ html: kopf(b, 'Darum geht es') + `<div class="chat">${sys('Ziel', 'klein')}<p class="ziel">${esc(b.lernziele)}</p>${b.hinweis ? sys(b.hinweis, 'gelb') : ''}</div>` });
+  f.push({ html: kopf(b, 'Auf einen Blick') + `<div class="blick"><div class="bildblase"><img src="${bildUri(b.nr)}" alt="${esc(b.bild)}"></div>${app(`<p>${esc(b.bild)}</p>`)}</div>` });
+  // Das Wichtigste: eine teilbare Folie, die beim Erzeugen nach gemessener Höhe auf mehrere Folien verteilt wird
+  f.push({ teilbar: true, html: kopf(b, 'Das Wichtigste') + `<div class="chat">${b.kurzinhalt.map(k => `<div class="paar">${k.frage ? du(k.frage) : ''}${app(`${esc(k.text)}${etikett(k.kennzeichnung)}`)}</div>`).join('')}</div>` });
   if (b.vorlagen) {
     for (let i = 0; i < b.vorlagen.length; i += 3) {
-      f.push(`<h2>Lern-Vorlagen</h2><ul class="klein">${b.vorlagen.slice(i, i + 3).map(v => `<li><b>${esc(v.id)} ${esc(v.titel)}:</b> „${esc(v.text)}“</li>`).join('')}</ul>`);
+      f.push({ html: kopf(b, 'Lern-Vorlagen zum Kopieren') + `<div class="chat">${b.vorlagen.slice(i, i + 3).map(v => app(`<b>${esc(v.id)} ${esc(v.titel)}</b><p class="vorlage">${esc(v.text)}</p>`, 'breit')).join('')}</div>` });
     }
   }
-  f.push(`<h2>Fachbegriffe · <i>key terms</i></h2><table>${b.fachbegriffe.map(x => `<tr><td>${esc(x.de)}</td><td class="en">${esc(x.en)}</td><td>${esc(x.erklaerung)}</td></tr>`).join('')}</table>`);
-  f.push(`<h2>Merksätze</h2><ol class="merk">${b.merksaetze.map(m => `<li><span>${esc(m)}</span></li>`).join('')}</ol>`);
-  f.push(`<h2>Teste dich</h2><ol class="klein">${b.selbsttest.map(q => `<li>${esc(q.frage)}</li>`).join('')}</ol><p class="leise">Antworten und Lösungen: Selbsttest in der App.</p>`);
-  f.push(`<h2>Für zu Hause</h2><div class="eltern">${esc(b.elternhinweis)}</div><p class="leise">Mit KI-Unterstützung erstellt (Claude Opus 5.5, Anthropic), ${STAND}. Quellen: Seite „Über“ in der App.</p>`);
+  f.push({ html: kopf(b, 'Fachbegriffe · key terms') + `<div class="chat">${du('Welche Fachbegriffe brauche ich?')}${app(`<table><tr><th>Deutsch</th><th>English</th><th>Bedeutung</th></tr>${b.fachbegriffe.map(x => `<tr><td>${esc(x.de)}</td><td class="en">${esc(x.en)}</td><td>${esc(x.erklaerung)}</td></tr>`).join('')}</table>`, 'breit')}</div>` });
+  f.push({ html: kopf(b, 'Merksätze') + `<div class="chat">${du('Was nehme ich mit?')}${b.merksaetze.map((m, i) => app(`<b class="mnr">${i + 1}.</b> ${esc(m)}${i === 0 ? '<span class="stempel">Merken</span>' : ''}`, 'merk')).join('')}</div>` });
+  f.push({ html: kopf(b, 'Teste dich') + `<div class="chat">${b.selbsttest.map((q, i) => app(`<b>${i + 1}.</b> ${esc(q.frage)}`, 'frage')).join('')}${sys('Antworten schreiben und mit der Lösung vergleichen: Selbsttest in der App.', 'klein')}</div>` });
+  f.push({ html: kopf(b, 'Für zu Hause') + `<div class="chat">${du('Und was sage ich meinen Eltern?')}${app(`<b>Für deine Eltern</b><p>${esc(b.elternhinweis)}</p>`, 'eltern')}<p class="leise">Mit KI-Unterstützung erstellt (Claude Opus 5.5, Anthropic), ${STAND}. Quellen: Seite „Über“ in der App.</p></div>` });
   const css = CSS_GRUND + `
     @page { size: 297mm 167mm; margin: 0; }
-    .folie { width: 297mm; height: 167mm; padding: 14mm 18mm 16mm 26mm; position: relative; page-break-after: always; overflow: hidden; background-color: #fff; background-image: linear-gradient(90deg, transparent 17mm, #e8a0a0 17mm, #e8a0a0 calc(17mm + 1.5px), transparent calc(17mm + 1.5px)), linear-gradient(#e7ecf5 1px, transparent 1px), linear-gradient(90deg, #e7ecf5 1px, transparent 1px); background-size: 100% 100%, 5mm 5mm, 5mm 5mm; }
-    .folie footer { position: absolute; left: 26mm; right: 18mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 14px; color: #4a5263; }
-    h1 { font-size: 60px; margin: 0 0 10px; } h2 { font-size: 38px; margin: 0 0 24px; color: #1e40af; }
-    .titel { height: 100%; display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: center; }
-    .titelbild { width: 100%; border-radius: 14px; border: 1px solid #d8dee8; box-shadow: 0 8px 24px rgba(20,30,60,.10); }
-    .blick { display: grid; grid-template-columns: 1.35fr 1fr; gap: 30px; align-items: center; }
-    .blick img { width: 100%; border-radius: 12px; border: 1px solid #d8dee8; }
-    .blick p { font-size: 22px; line-height: 1.45; margin: 0; }
-    .nr { font-weight: 700; color: #1e40af; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px; }
-    .motto { font-size: 30px; font-weight: 600; color: #1e40af; margin: 0; padding-left: 16px; border-left: 4px solid #b91c1c; }
-    .gross { font-size: 34px; line-height: 1.45; }
-    ul, ol { font-size: 26px; line-height: 1.45; padding-left: 26px; margin: 0; } li { margin: 0 0 16px; }
-    .klein { font-size: 22px; } .klein li { margin-bottom: 12px; }
-    table { border-collapse: collapse; width: 100%; font-size: 21px; } td { border-bottom: 1px solid #d9dbe0; padding: 9px 10px; vertical-align: top; }
-    td:first-child { font-weight: 600; width: 24%; } .en { font-style: italic; width: 24%; color: #1e40af; }
-    .merk { list-style: none; padding: 0; counter-reset: m; } .merk li { counter-increment: m; font-size: 34px; font-weight: 600; padding: 8px 0 8px 64px; margin-bottom: 22px; position: relative; } .merk li span { background: linear-gradient(transparent 14%, #ffe45c 14%, #ffe45c 88%, transparent 88%); padding: 0 6px; }
-    .merk li::before { content: counter(m); position: absolute; left: 0; top: 8px; width: 44px; height: 44px; border-radius: 50%; background: #1e40af; color: #fff; display: grid; place-items: center; font-size: 22px; }
-    .hinweis { margin-top: 24px; padding: 14px 18px; border-left: 6px solid #c98a12; background: #fff6e0; font-size: 22px; }
-    .eltern { padding: 18px 22px; border-left: 7px solid #1e40af; background: #eef2ff; font-size: 28px; line-height: 1.45; }
-    .leise { font-size: 15px; color: #4a5263; margin-top: 16px; }
+    .folie { width: 297mm; height: 167mm; padding: 11mm 18mm 15mm; position: relative; page-break-after: always; overflow: hidden; background: ${FARBE.grund}; }
+    .folie.dunkel { background: ${FARBE.dunkel}; color: #fff; }
+    .folie footer { position: absolute; left: 18mm; right: 18mm; bottom: 6mm; display: flex; justify-content: space-between; font-size: 13px; color: ${FARBE.text2}; }
+    .folie.dunkel footer { color: #b9bdd0; } .folie.dunkel .zeichen { background: #fff; color: ${FARBE.dunkel}; }
+    .av { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #fff; font-weight: 900; font-size: 22px; flex: none; }
+    .kopf { display: flex; gap: 14px; align-items: center; margin: 0 0 10px; }
+    .kopf p { margin: 0; } .was { font-size: 30px; font-weight: 800; line-height: 1.1; } .tt { font-size: 15px; color: ${FARBE.text2}; }
+    .titel { height: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; }
+    .nr { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 700; color: #b9bdd0; margin: 0 0 14px; }
+    h1 { font-size: 56px; line-height: 1.05; margin: 0 0 26px; font-weight: 900; }
+    .motto { display: inline-block; background: #fff; color: ${FARBE.text}; font-size: 26px; font-weight: 600; line-height: 1.3; padding: 14px 20px; border-radius: 24px 24px 24px 6px; }
+    .titelbild { background: #fff; border-radius: 22px; padding: 10px; } .titelbild img { width: 100%; display: block; border-radius: 14px; }
+    .chat, .paar { display: flex; flex-direction: column; gap: 8px; } .chat { gap: 16px; }
+    .z { display: flex; } .z.du { justify-content: flex-end; }
+    .b { position: relative; max-width: 80%; padding: 8px 18px 11px; border-radius: 22px; font-size: 21px; line-height: 1.34; }
+    .app .b { background: #fff; border-bottom-left-radius: 6px; } .du .b { background: ${FARBE.du}; color: #fff; border-bottom-right-radius: 6px; }
+    .abs { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: ${FARBE.text2}; margin-bottom: 2px; }
+    .du .abs { color: #dcd8ff; text-align: right; }
+    .b p { margin: 6px 0 0; }
+    .breit { max-width: 100%; width: 100%; font-size: 19px; }
+    .vorlage { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 16px; background: ${FARBE.grund}; border-radius: 10px; padding: 8px 12px; }
+    table { border-collapse: collapse; width: 100%; font-size: 18px; margin-top: 4px; } th, td { border-bottom: 1px solid ${FARBE.linie}; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: ${FARBE.text2}; }
+    td:first-child { font-weight: 700; width: 22%; } .en { font-style: italic; width: 22%; color: ${FARBE.du}; }
+    .merk { font-size: 28px; font-weight: 700; border-left: 7px solid ${FARBE.stempel}; padding-right: 30px; }
+    .mnr { color: ${FARBE.stempel}; }
+    .stempel { position: absolute; right: -22px; top: -16px; transform: rotate(9deg); border: 3px solid ${FARBE.stempel}; color: ${FARBE.stempel}; background: #fff; font-weight: 900; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 9px; }
+    .frage { font-size: 22px; }
+    .eltern .b, .b.eltern { background: ${FARBE.eltern}; border-left: 7px solid ${FARBE.fakt}; font-size: 24px; max-width: 92%; }
+    .sys { align-self: center; text-align: center; background: #fff; border: 1px solid ${FARBE.linie}; border-radius: 99px; padding: 6px 18px; font-size: 18px; color: ${FARBE.text2}; margin: 0; }
+    .sys.gelb { background: ${FARBE.hinweis}; border-color: ${FARBE.einschRand}; color: ${FARBE.text}; border-radius: 16px; font-size: 20px; max-width: 90%; }
+    .sys.klein { font-size: 15px; }
+    .ziel { background: #fff; border-radius: 22px; padding: 22px 28px; font-size: 32px; line-height: 1.38; font-weight: 600; margin: 0; }
+    .blick { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; }
+    .bildblase { background: #fff; border-radius: 22px; padding: 10px; } .bildblase img { width: 100%; display: block; border-radius: 14px; }
+    .blick .b { max-width: 100%; font-size: 21px; }
+    .leise { font-size: 14px; color: ${FARBE.text2}; margin: 6px 0 0; }
   `;
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Block ${b.nr}: ${esc(b.titel)}</title><style>${css}</style></head><body>${f.map((x, i) => folie(x, i + 1, f.length, b.nr)).join('')}</body></html>`;
+  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Block ${b.nr}: ${esc(b.titel)}</title><style>${css}</style></head><body>${f.map(x => folie(x.html, b, x.dunkel, x.teilbar)).join('')}</body></html>`;
 }
 
 function elternhandout() {
@@ -88,11 +117,11 @@ function elternhandout() {
   const css = CSS_GRUND + `
     @page { size: A4; margin: 14mm 15mm; }
     body { font-size: 10.5pt; line-height: 1.4; }
-    h1 { font-size: 19pt; margin: 6px 0 2px; } h2 { font-size: 12.5pt; color: #1e40af; margin: 12px 0 4px; }
+    h1 { font-size: 19pt; margin: 6px 0 2px; } h2 { font-size: 12.5pt; color: #4f3fe0; margin: 12px 0 4px; }
     p { margin: 3px 0; } ul { margin: 3px 0; padding-left: 18px; } li { margin: 2px 0; }
-    table { border-collapse: collapse; width: 100%; font-size: 9pt; } td, th { border: 1px solid #d9dbe0; padding: 3px 5px; text-align: left; vertical-align: top; } th { background: #eef2ff; }
-    .hilfe { border-left: 5px solid #1e40af; background: #eef2ff; padding: 6px 10px; margin-top: 6px; }
-    .leise { font-size: 8.5pt; color: #4a5263; }
+    table { border-collapse: collapse; width: 100%; font-size: 9pt; } td, th { border: 1px solid #d9dbe0; padding: 3px 5px; text-align: left; vertical-align: top; } th { background: #eef1ff; }
+    .hilfe { border-left: 5px solid #0a7a4b; background: #e8f6ef; padding: 6px 10px; margin-top: 6px; }
+    .leise { font-size: 8.5pt; color: #59607a; }
   `;
   const bloecke = D.bloecke.map(b => `<li><b>Block ${b.nr}: ${esc(b.titel)}.</b> ${esc(b.elternhinweis)}</li>`).join('');
   const rf = D.rahmenfakten.zeilen.map(z => `<tr><td>${esc(z.aussage)}</td><td>${esc(z.kennzeichnung)}</td><td>${esc(quelle(z.quelle))}</td></tr>`).join('');
@@ -116,6 +145,28 @@ function elternhandout() {
   const page = await browser.newPage();
   async function pdf(html, datei, opts) {
     await page.setContent(html, { waitUntil: 'load' });
+    await page.evaluate(() => {
+      const unten = f => f.querySelector('footer').getBoundingClientRect().top - 6;
+      const voll = f => f.querySelector('.chat').getBoundingClientRect().bottom > unten(f);
+      document.querySelectorAll('.folie.teilbar').forEach(start => {
+        const teile = [start];
+        let akt = start;
+        while (voll(akt) && akt.querySelectorAll('.paar').length > 1) {
+          let neu = akt.nextElementSibling && akt.nextElementSibling.classList.contains('neu-teil') ? akt.nextElementSibling : null;
+          if (!neu) {
+            neu = akt.cloneNode(true); neu.classList.add('neu-teil');
+            neu.querySelector('.chat').replaceChildren();
+            akt.after(neu); teile.push(neu);
+          }
+          const paare = akt.querySelectorAll('.paar');
+          neu.querySelector('.chat').prepend(paare[paare.length - 1]);
+          if (!voll(akt)) akt = neu;
+        }
+        if (teile.length > 1) teile.forEach((t, i) => { t.querySelector('.was').textContent += ' (' + (i + 1) + '/' + teile.length + ')'; });
+      });
+      const alle = document.querySelectorAll('.folie');
+      alle.forEach((f, i) => { const s = f.querySelector('.seitennr'); if (s) s.textContent = (i + 1) + '/' + alle.length; });
+    });
     const zuVoll = await page.evaluate(() => Array.from(document.querySelectorAll('.folie')).map((f, i) => {
       const fuss = f.querySelector('footer').getBoundingClientRect().top;
       const kinder = Array.from(f.children).filter(k => k.tagName !== 'FOOTER');
@@ -129,7 +180,7 @@ function elternhandout() {
   for (const b of D.bloecke) await pdf(lernfolien(b), `Block_${zwei(b.nr)}_Lernfolien.pdf`);
   await pdf(elternhandout(), 'Elternhandout.pdf');
   if (process.argv.includes('--html')) {
-    fs.writeFileSync('/tmp/folien_b1.html', lernfolien(D.bloecke[0]));
+    D.bloecke.forEach(b => fs.writeFileSync('/tmp/folien_b' + b.nr + '.html', lernfolien(b)));
   }
   await browser.close();
 })();

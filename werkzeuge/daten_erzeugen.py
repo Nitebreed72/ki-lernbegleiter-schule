@@ -131,6 +131,11 @@ def main():
         for i, z in enumerate(liste_nach(rumpf, "Selbsttest", True) or [], 1):
             f, a = frage_antwort(z)
             b["selbsttest"].append({"id": "b%d-q%d" % (nr, i), "frage": f, "loesung": a})
+        chat = liste_nach(rumpf, "Chatfragen") or []
+        if len(chat) != len(b["kurzinhalt"]):
+            fehler("Block %d: %d Chatfragen für %d Punkte im Kurzinhalt" % (nr, len(chat), len(b["kurzinhalt"])))
+        for k, f in zip(b["kurzinhalt"], chat):
+            k["frage"] = None if f == "…" else f
         vorl = liste_nach(rumpf, "Lern-Vorlagen")
         if vorl:
             b["vorlagen"] = []

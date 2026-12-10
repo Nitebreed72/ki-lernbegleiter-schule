@@ -2,8 +2,8 @@
 window.KI_DATEN = {
  "meta": {
   "titel": "KI Lernapp",
-  "inhaltsversion": "0.2",
-  "status": "v0.2 vom 10.12.2026. Themen 0 bis 7 vom Auftraggeber freigegeben, ebenso Titel, neue Mottos, englische Fachbegriffe und Lernfolien mit Elternhandout (10.12.2026). Fachliche und pädagogische Gegenlese durch die Eltern steht aus."
+  "inhaltsversion": "0.3",
+  "status": "v0.3 vom 10.12.2026 (neu: Chatfragen je Block für die Chat-Darstellung). Themen 0 bis 7 vom Auftraggeber freigegeben, ebenso Titel, neue Mottos, englische Fachbegriffe und Lernfolien mit Elternhandout (10.12.2026). Fachliche und pädagogische Gegenlese durch die Eltern steht aus."
  },
  "rahmenfakten": {
   "stand": "10.12.2026",
@@ -187,35 +187,43 @@ window.KI_DATEN = {
    "kurzinhalt": [
     {
      "text": "Ein Sprachmodell (auch LLM, „Large Language Model“) hat aus sehr vielen Texten gelernt, welches Wort wahrscheinlich als Nächstes kommt. Es schreibt eine Antwort Stück für Stück, jedes Stück nach Wahrscheinlichkeit.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Woher weiß die KI eigentlich, was sie antwortet?"
     },
     {
      "text": "Diese Stücke heißen Token: Wörter oder Wortteile.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Stücke?"
     },
     {
      "text": "Das Modell weiß nicht, ob etwas stimmt. Es erzeugt den wahrscheinlichsten Text, nicht den wahren.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Dann weiß sie also gar nicht, ob es stimmt?"
     },
     {
      "text": "Wenn es Dinge erfindet, die echt klingen, heißt das Halluzination. Ein Grund: Training und Bewertung belohnen eine plausible Antwort mehr als „weiß ich nicht“.",
-     "kennzeichnung": "Fakt, Q6"
+     "kennzeichnung": "Fakt, Q6",
+     "frage": "Und wenn sie trotzdem etwas behauptet?"
     },
     {
      "text": "Halluzination ist kein Fehler einer falschen Einstellung, sondern folgt aus der Arbeitsweise. Quellen mitgeben und nachprüfen senkt das Risiko, verhindert es aber nicht.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Kann man das nicht einfach abstellen?"
     },
     {
      "text": "Das Modell hat einen Wissensstand bis zu einem bestimmten Datum. Was danach passiert ist, kennt es nur, wenn es im Internet sucht oder du es mitgibst.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Warum kennt sie manches Neue nicht?"
     },
     {
      "text": "Das Kontextfenster ist alles, was das Modell in diesem Gespräch gerade „sieht“: deine Nachrichten, seine Antworten, hochgeladene Dateien.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Was „sieht“ die KI von unserem Gespräch?"
     },
     {
      "text": "Einschätzung: KI ist stark beim Erklären, Umformulieren, Abfragen und Ideensammeln. Schwach ist sie bei exakten Fakten, Zahlen, Zitaten und allem, was ganz neu ist.",
-     "kennzeichnung": null
+     "kennzeichnung": null,
+     "frage": "Wofür taugt sie dann überhaupt?"
     }
    ],
    "merksaetze": [
@@ -279,23 +287,28 @@ window.KI_DATEN = {
    "kurzinhalt": [
     {
      "text": "Eine gute Frage hat fünf Bausteine: Ziel (was willst du erreichen), Hintergrund (Fach, Klasse, was du schon kannst), Form (Liste, kurze Erklärung, Beispiel), Grenzen (was die KI nicht tun soll, z. B. Lösung verraten), Prüfung (woran du merkst, ob die Antwort passt). Eine Rolle („Erkläre wie ein Nachhilfelehrer“) ist optional.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Wie stelle ich eine gute Frage?"
     },
     {
      "text": "Ziel und Hintergrund bringen mehr als eine Rolle.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Reicht nicht „Du bist mein Nachhilfelehrer“?"
     },
     {
      "text": "Lernen mit KI heißt: erklären lassen, abfragen lassen, Rückmeldung zu eigenen Texten holen, Fehler suchen lassen. Abschreiben heißt: Lösung holen und abgeben. Beim ersten lernst du etwas, beim zweiten die KI.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Was ist der Unterschied zwischen Lernen und Abschreiben?"
     },
     {
      "text": "Bitte die KI, unsichere Stellen zu kennzeichnen und „weiß ich nicht“ zu sagen, wenn sie es nicht weiß. Das muss man ausdrücklich verlangen.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Wie bringe ich die KI dazu, ehrlich zu sein?"
     },
     {
      "text": "Lieber eine gute Frage als zehn schlechte Versuche.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": null
     }
    ],
    "merksaetze": [
@@ -396,31 +409,38 @@ window.KI_DATEN = {
    "kurzinhalt": [
     {
      "text": "Was erlaubt ist, entscheidet die Lehrkraft für die jeweilige Aufgabe. Wenn nichts gesagt wurde: vorher fragen.",
-     "kennzeichnung": "Einschätzung, Q5"
+     "kennzeichnung": "Einschätzung, Q5",
+     "frage": "Darf ich KI für Hausaufgaben benutzen?"
     },
     {
      "text": "In NRW gilt: Wer KI nutzt und es nicht angibt, täuscht über die Autorschaft. Wer KI nutzt, obwohl sie ausgeschlossen war, begeht einen Täuschungsversuch mit unzulässigem Hilfsmittel.",
-     "kennzeichnung": "Fakt, Q5"
+     "kennzeichnung": "Fakt, Q5",
+     "frage": "Was passiert, wenn ich es nicht sage?"
     },
     {
      "text": "Angeben heißt: welches Werkzeug, wofür, und auf Verlangen die Prompts und den KI-Text beifügen.",
-     "kennzeichnung": "Fakt, Q5"
+     "kennzeichnung": "Fakt, Q5",
+     "frage": "Was heißt „angeben“ genau?"
     },
     {
      "text": "Vorschlag für eine Angabe: „Bei der Erstellung dieses Textes habe ich [Werkzeug] genutzt, und zwar für [Zweck, z. B. Gliederungsideen, Rechtschreibprüfung]. Die Prompts liegen bei.“",
-     "kennzeichnung": "Formulierung eigene, angelehnt an Q5"
+     "kennzeichnung": "Formulierung eigene, angelehnt an Q5",
+     "frage": "Hast du ein Beispiel?"
     },
     {
      "text": "KI-Erkennungsprogramme sind unzuverlässig, aber Lehrkräfte kennen deinen Stil, und in Gesprächen über die Arbeit zeigt sich, ob du sie verstanden hast.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Merkt das doch eh keiner, oder?"
     },
     {
      "text": "Was in einer Arbeit steht, verantwortest du, auch Fehler, die von der KI stammen.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Und wenn die KI einen Fehler eingebaut hat?"
     },
     {
      "text": "In Klausuren und Prüfungen ist KI ohne ausdrückliche Erlaubnis ein unzulässiges Hilfsmittel.",
-     "kennzeichnung": "Fakt, Q5"
+     "kennzeichnung": "Fakt, Q5",
+     "frage": "Und in Klausuren?"
     }
    ],
    "merksaetze": [
@@ -484,27 +504,33 @@ window.KI_DATEN = {
    "kurzinhalt": [
     {
      "text": "Drei schnelle Prüfungen: Gibt es die genannte Quelle wirklich? Steht dort, was die KI behauptet? Sagt eine zweite, unabhängige Quelle dasselbe?",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Wie prüfe ich eine KI-Antwort schnell?"
     },
     {
      "text": "KI erfindet Quellen, Zitate, Seitenzahlen und Links, die echt aussehen.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Warum ist das nötig?"
     },
     {
      "text": "Auch mit Internetsuche kann die KI eine Quelle falsch wiedergeben. Den Link öffnen und lesen.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Und wenn die KI im Internet gesucht hat?"
     },
     {
      "text": "Bias (Verzerrung): KI lernt aus Texten von Menschen und übernimmt deren Vorurteile und Lücken. Beispiele: Berufe werden einem Geschlecht zugeordnet, manche Länder und Sprachen sind schwächer vertreten.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Ist die KI wenigstens neutral?"
     },
     {
      "text": "Die KI stimmt dir gern zu. Wenn du eine Meinung in die Frage packst, bekommst du oft Bestätigung statt Prüfung. Besser: „Nenne Argumente dafür und dagegen.“",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Warum gibt sie mir so oft recht?"
     },
     {
      "text": "Für Fakten zuerst verlässliche Quellen nutzen: Schulbuch, Lexika, seriöse Medien, offizielle Stellen. KI zum Verstehen, nicht als einzige Quelle.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Wo suche ich Fakten dann zuerst?"
     }
    ],
    "merksaetze": [
@@ -573,31 +599,38 @@ window.KI_DATEN = {
    "kurzinhalt": [
     {
      "text": "Was du in einen KI-Chat schreibst oder hochlädst, landet beim Anbieter. Je nach Dienst und Einstellung kann es gespeichert, von Menschen geprüft oder zum Training genutzt werden.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Was passiert mit dem, was ich in einen KI-Chat schreibe?"
     },
     {
      "text": "Nicht in den Chat: Passwörter und Zugangscodes, vollständiger Name mit Adresse, Telefonnummer, Ausweis- oder Gesundheitsdaten, Fotos von dir oder anderen, private Nachrichten anderer.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Was gehört da nicht rein?"
     },
     {
      "text": "Vor dem Einfügen ersetzen: Namen durch Platzhalter wie PERSON_1, Adressen durch ORT_1, Telefonnummern durch TELEFON_1.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Und wenn ich einen Text mit Namen besprechen will?"
     },
     {
      "text": "Fotos von anderen: Wer ein Bild einer Person ohne ihre Einwilligung verbreitet, verstößt gegen das Recht am eigenen Bild.",
-     "kennzeichnung": "Fakt, Q7"
+     "kennzeichnung": "Fakt, Q7",
+     "frage": "Darf ich Fotos von Freunden hochladen?"
     },
     {
      "text": "Altersgrenzen: Viele KI-Dienste sind erst ab 13, 16 oder 18 Jahren erlaubt, unter 18 oft nur mit Zustimmung der Eltern. Vor der Anmeldung in den Nutzungsbedingungen nachsehen. Das gilt auch für Konten der Eltern.",
-     "kennzeichnung": "Fakt, Q1 bis Q4"
+     "kennzeichnung": "Fakt, Q1 bis Q4",
+     "frage": "Ab welchem Alter darf ich KI-Dienste nutzen?"
     },
     {
      "text": "In den Einstellungen vieler Dienste lässt sich die Nutzung der Gespräche zum Training abschalten. Mit den Eltern zusammen prüfen.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Kann ich etwas einstellen?"
     },
     {
      "text": "Was einmal hochgeladen ist, holst du nicht sicher zurück.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": null
     }
    ],
    "merksaetze": [
@@ -661,31 +694,38 @@ window.KI_DATEN = {
    "kurzinhalt": [
     {
      "text": "Deepfakes sind mit KI erzeugte oder veränderte Bilder, Videos oder Tonaufnahmen, die echt wirken.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Was sind Deepfakes?"
     },
     {
      "text": "Bild- und Videogeneratoren sind so gut, dass man Fakes oft nicht mehr am Bild selbst erkennt. Wichtiger als Pixel zählen: Wer hat es veröffentlicht, berichten seriöse Medien, passt es zum Rest, will es mich aufregen?",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Erkennt man die nicht an komischen Händen?"
     },
     {
      "text": "Stimmklone: Kurze Tonaufnahmen, etwa aus Videos in sozialen Netzwerken, reichen, um eine Stimme nachzumachen. Betrüger rufen damit an und geben sich als Familienmitglied in Not aus.",
-     "kennzeichnung": "Fakt"
+     "kennzeichnung": "Fakt",
+     "frage": "Was ist ein Stimmklon?"
     },
     {
      "text": "Schutz: Ein Familien-Codewort vereinbaren. Bei Geldforderungen auflegen und selbst unter der bekannten Nummer zurückrufen.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Wie schützen wir uns als Familie?"
     },
     {
      "text": "Phishing mit KI: Betrugsnachrichten sind fehlerfrei und persönlich. Rechtschreibfehler sind kein verlässliches Warnzeichen mehr. Warnzeichen sind Zeitdruck, ungewöhnliche Bitten, Links und Anhänge.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Erkenne ich Betrugsnachrichten nicht an Fehlern?"
     },
     {
      "text": "Deepfakes von Mitschülern: Gefälschte Nacktbilder oder bloßstellende Bilder von anderen zu erzeugen oder zu verbreiten, ist kein Spaß, sondern kann schon heute strafbar sein, auch für Jugendliche ab 14. Sexualisierte Darstellungen Minderjähriger sind auch dann strafbar, wenn sie künstlich erzeugt und wirklichkeitsnah sind. Ein Gesetz mit eigenen Straftatbeständen für Deepfakes ist im Bundestag.",
-     "kennzeichnung": "Fakt, Q8"
+     "kennzeichnung": "Fakt, Q8",
+     "frage": "Ist ein gefälschtes Bild von Mitschülern nicht nur Spaß?"
     },
     {
      "text": "Wenn du betroffen bist: nicht weiterleiten, Beweise sichern (Screenshot mit Datum), Eltern oder eine Vertrauensperson einbeziehen, der Plattform melden. Hilfe: Nummer gegen Kummer 116 111.",
-     "kennzeichnung": "Einschätzung; Nummer: Fakt, Q9"
+     "kennzeichnung": "Einschätzung; Nummer: Fakt, Q9",
+     "frage": "Was tue ich, wenn es mich trifft?"
     }
    ],
    "merksaetze": [
@@ -744,27 +784,33 @@ window.KI_DATEN = {
    "kurzinhalt": [
     {
      "text": "Companion-Apps sind KI-Chatbots, die als Freund, Partner oder Figur auftreten. Sie sind darauf ausgelegt, dass man möglichst lange und oft mit ihnen spricht.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Was sind Companion-Apps?"
     },
     {
      "text": "Ein Chatbot fühlt nichts und kennt dich nicht. Er erzeugt Text, der zum Gespräch passt. Dass er immer Zeit hat und immer zustimmt, ist Teil des Produkts, keine Freundschaft.",
-     "kennzeichnung": "Fakt zur Arbeitsweise, Block 1; Einschätzung zum Produkt"
+     "kennzeichnung": "Fakt zur Arbeitsweise, Block 1; Einschätzung zum Produkt",
+     "frage": "Aber er versteht mich doch?"
     },
     {
      "text": "Was du einem Companion erzählst, sind oft sehr persönliche Daten. Sie liegen beim Anbieter.",
-     "kennzeichnung": "Fakt, Block 5"
+     "kennzeichnung": "Fakt, Block 5",
+     "frage": "Was ist mit dem, was ich ihm erzähle?"
     },
     {
      "text": "Warnzeichen für zu viel: Gespräche mit Menschen werden weniger, Schlaf leidet, man fühlt sich schlecht ohne die App, man versteckt die Nutzung.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Woran merke ich, dass es zu viel wird?"
     },
     {
      "text": "KI kann beim Sortieren von Gedanken helfen, ersetzt aber keine Freunde, Familie oder Fachleute. Bei echten Sorgen: mit Menschen reden.",
-     "kennzeichnung": "Einschätzung"
+     "kennzeichnung": "Einschätzung",
+     "frage": "Darf ich KI trotzdem nutzen, wenn es mir schlecht geht?"
     },
     {
      "text": "Hilfe: Nummer gegen Kummer 116 111 (Kinder- und Jugendtelefon, montags bis samstags 14 bis 20 Uhr, auch Chat), TelefonSeelsorge 0800 111 0 111 oder 0800 111 0 222 (rund um die Uhr). Beide kostenlos und anonym. In akuter Gefahr: 112.",
-     "kennzeichnung": "Fakt, Q9, Q10"
+     "kennzeichnung": "Fakt, Q9, Q10",
+     "frage": "Wo bekomme ich Hilfe?"
     }
    ],
    "merksaetze": [

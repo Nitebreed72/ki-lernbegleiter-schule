@@ -1,8 +1,8 @@
-# Inhaltsbasis KI Lernapp (v0.2)
+# Inhaltsbasis KI Lernapp (v0.3)
 
 Einzige fachliche Quelle für App, Lernfolien und Elternhandout. Was hier nicht steht, kommt nicht in die App. Fakten, Einschätzungen und Annahmen bleiben so gekennzeichnet, wie sie hier stehen.
 
-**Status:** v0.2 vom 10.12.2026. Themen 0 bis 7 vom Auftraggeber freigegeben, ebenso Titel, neue Mottos, englische Fachbegriffe und Lernfolien mit Elternhandout (10.12.2026). Fachliche und pädagogische Gegenlese durch die Eltern steht aus.
+**Status:** v0.3 vom 10.12.2026 (neu: Chatfragen je Block für die Chat-Darstellung). Themen 0 bis 7 vom Auftraggeber freigegeben, ebenso Titel, neue Mottos, englische Fachbegriffe und Lernfolien mit Elternhandout (10.12.2026). Fachliche und pädagogische Gegenlese durch die Eltern steht aus.
 
 ## 0. Rahmen
 
@@ -14,6 +14,7 @@ Einzige fachliche Quelle für App, Lernfolien und Elternhandout. Was hier nicht 
 - **Keine Inhalte aus anderen Projekten:** Keine Inhalte, Beispiele, Mottos oder Unterlagen aus anderen Projekten des Auftraggebers.
 - **Englisch:** Jeder Block nennt seine Fachbegriffe auf Deutsch und Englisch (Zeile „Fachbegriffe“). Die App sammelt sie in einem Glossar.
 - **Bilder:** Jeder Block hat eine eigene Illustration (Zeile „Bild“, zugleich Alternativtext). Die Illustrationen sind für dieses Projekt als SVG gezeichnet, ohne fremde Bildquellen.
+- **Chat:** Die App zeigt jeden Block als Chatverlauf. Absender der Inhalte ist „Lernapp“, nicht „KI“: Die App enthält keine KI. Die Fragen in der Zeile „Chatfragen“ stehen in der Reihenfolge des Kurzinhalts, je Punkt eine Frage; „…“ heißt: keine Frage, die Lernapp schreibt weiter. Feste Fragen in jedem Block: „Welche Fachbegriffe brauche ich?“, „Was nehme ich mit?“, „Und was sage ich meinen Eltern?“
 - **Mottos:** Jeder Block hat ein eigenes Motto (Zeile „Motto“), trocken, nie in der Sachaussage selbst.
 - **Ton:** klar, ernst in der Sache, trocken-humorvoll, nie herablassend. Humor nie auf Kosten von Personen und nie in der Sachaussage selbst. Kein Jugendsprech-Imitat.
 - **Datenschutz der App:** läuft offline, sendet nichts, speichert Fortschritt nur im Browser. Kein Export von Ergebnissen.
@@ -97,6 +98,16 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Fachbegriffe:** Sprachmodell = large language model (LLM): Programm, das aus sehr vielen Texten gelernt hat, wie Sprache weitergeht; Token = token: Wort oder Wortteil, aus dem das Modell seine Antwort zusammensetzt; Halluzination = hallucination: erfundene Aussage, die echt klingt; Kontextfenster = context window: alles, was das Modell im Gespräch gerade sieht; Wissensstand = knowledge cutoff: Datum, bis zu dem die Trainingstexte reichen; Trainingsdaten = training data: Texte, aus denen das Modell gelernt hat
 
+**Chatfragen:**
+- Woher weiß die KI eigentlich, was sie antwortet?
+- Stücke?
+- Dann weiß sie also gar nicht, ob es stimmt?
+- Und wenn sie trotzdem etwas behauptet?
+- Kann man das nicht einfach abstellen?
+- Warum kennt sie manches Neue nicht?
+- Was „sieht“ die KI von unserem Gespräch?
+- Wofür taugt sie dann überhaupt?
+
 **Kurzinhalt:**
 - Ein Sprachmodell (auch LLM, „Large Language Model“) hat aus sehr vielen Texten gelernt, welches Wort wahrscheinlich als Nächstes kommt. Es schreibt eine Antwort Stück für Stück, jedes Stück nach Wahrscheinlichkeit. (Fakt)
 - Diese Stücke heißen Token: Wörter oder Wortteile. (Fakt)
@@ -129,6 +140,13 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 **Bild:** Fünf gestapelte Bausteine: Ziel, Hintergrund, Form, Grenzen, Prüfung. Obenauf ein kleinerer Baustein „Rolle (optional)“.
 
 **Fachbegriffe:** Prompt = prompt: deine Eingabe an die KI; Rolle = role prompting: der KI eine Rolle geben, z. B. Nachhilfelehrer; Rückmeldung = feedback: Hinweise zu deiner eigenen Arbeit; Lernplan = study plan: Plan, wann du was wiederholst
+
+**Chatfragen:**
+- Wie stelle ich eine gute Frage?
+- Reicht nicht „Du bist mein Nachhilfelehrer“?
+- Was ist der Unterschied zwischen Lernen und Abschreiben?
+- Wie bringe ich die KI dazu, ehrlich zu sein?
+- …
 
 **Kurzinhalt:**
 - Eine gute Frage hat fünf Bausteine: Ziel (was willst du erreichen), Hintergrund (Fach, Klasse, was du schon kannst), Form (Liste, kurze Erklärung, Beispiel), Grenzen (was die KI nicht tun soll, z. B. Lösung verraten), Prüfung (woran du merkst, ob die Antwort passt). Eine Rolle („Erkläre wie ein Nachhilfelehrer“) ist optional. (Einschätzung)
@@ -169,6 +187,15 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Fachbegriffe:** Täuschung = cheating, academic dishonesty: eine fremde Leistung als eigene ausgeben; Plagiat = plagiarism: fremde Texte oder Ideen ohne Angabe übernehmen; Kennzeichnung = disclosure, AI attribution: angeben, wofür du KI genutzt hast; Autorschaft = authorship: wer einen Text tatsächlich geschrieben hat
 
+**Chatfragen:**
+- Darf ich KI für Hausaufgaben benutzen?
+- Was passiert, wenn ich es nicht sage?
+- Was heißt „angeben“ genau?
+- Hast du ein Beispiel?
+- Merkt das doch eh keiner, oder?
+- Und wenn die KI einen Fehler eingebaut hat?
+- Und in Klausuren?
+
 **Kurzinhalt:**
 - Was erlaubt ist, entscheidet die Lehrkraft für die jeweilige Aufgabe. Wenn nichts gesagt wurde: vorher fragen. (Einschätzung, Q5)
 - In NRW gilt: Wer KI nutzt und es nicht angibt, täuscht über die Autorschaft. Wer KI nutzt, obwohl sie ausgeschlossen war, begeht einen Täuschungsversuch mit unzulässigem Hilfsmittel. (Fakt, Q5)
@@ -201,6 +228,14 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 
 **Fachbegriffe:** Faktencheck = fact-checking: eine Aussage an verlässlichen Quellen prüfen; Quelle = source: woher eine Information stammt; Verzerrung = bias: Schieflage durch Vorurteile oder Lücken in den Trainingstexten; Gefälligkeit = sycophancy: Neigung der KI, dir zuzustimmen
 
+**Chatfragen:**
+- Wie prüfe ich eine KI-Antwort schnell?
+- Warum ist das nötig?
+- Und wenn die KI im Internet gesucht hat?
+- Ist die KI wenigstens neutral?
+- Warum gibt sie mir so oft recht?
+- Wo suche ich Fakten dann zuerst?
+
 **Kurzinhalt:**
 - Drei schnelle Prüfungen: Gibt es die genannte Quelle wirklich? Steht dort, was die KI behauptet? Sagt eine zweite, unabhängige Quelle dasselbe? (Einschätzung)
 - KI erfindet Quellen, Zitate, Seitenzahlen und Links, die echt aussehen. (Fakt)
@@ -231,6 +266,15 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 **Bild:** Ein Chatfenster mit der Nachricht „Hallo, ich bin PERSON_1, meine Nummer ist TELEFON_1“ statt echter Daten. Daneben durchgestrichen: Passwort, Adresse, Fotos von anderen.
 
 **Fachbegriffe:** personenbezogene Daten = personal data: alles, was sich einer Person zuordnen lässt; Datenschutz = data protection, privacy: Schutz dieser Daten; Nutzungsbedingungen = terms of service: Regeln des Anbieters, auch zum Mindestalter; Platzhalter = placeholder: Ersatzwort wie PERSON_1 statt eines echten Namens; Recht am eigenen Bild = right to one's own image: du entscheidest, ob Bilder von dir verbreitet werden
+
+**Chatfragen:**
+- Was passiert mit dem, was ich in einen KI-Chat schreibe?
+- Was gehört da nicht rein?
+- Und wenn ich einen Text mit Namen besprechen will?
+- Darf ich Fotos von Freunden hochladen?
+- Ab welchem Alter darf ich KI-Dienste nutzen?
+- Kann ich etwas einstellen?
+- …
 
 **Kurzinhalt:**
 - Was du in einen KI-Chat schreibst oder hochlädst, landet beim Anbieter. Je nach Dienst und Einstellung kann es gespeichert, von Menschen geprüft oder zum Training genutzt werden. (Fakt)
@@ -263,6 +307,15 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 **Bild:** Ein Telefon klingelt: „Ich bin's, ich brauche sofort Geld!“ Daneben drei Schritte: Auflegen, selbst zurückrufen, Codewort fragen.
 
 **Fachbegriffe:** Deepfake = deepfake: mit KI gefälschtes Bild, Video oder Tonstück; Stimmklon = voice clone: mit KI nachgemachte Stimme; Phishing = phishing: Betrugsnachricht, die an Daten oder Geld will; Social Engineering = social engineering: Menschen durch Druck oder Vertrauen zu etwas bringen
+
+**Chatfragen:**
+- Was sind Deepfakes?
+- Erkennt man die nicht an komischen Händen?
+- Was ist ein Stimmklon?
+- Wie schützen wir uns als Familie?
+- Erkenne ich Betrugsnachrichten nicht an Fehlern?
+- Ist ein gefälschtes Bild von Mitschülern nicht nur Spaß?
+- Was tue ich, wenn es mich trifft?
 
 **Kurzinhalt:**
 - Deepfakes sind mit KI erzeugte oder veränderte Bilder, Videos oder Tonaufnahmen, die echt wirken. (Fakt)
@@ -297,6 +350,14 @@ Format: Herausgeber, Titel, Datum. Links nur, wenn hier angegeben.
 **Fachbegriffe:** Chatbot = chatbot: Programm, mit dem man in Textform spricht; Companion-App = AI companion: Chatbot, der als Freund oder Figur auftritt; emotionale Abhängigkeit = emotional dependence: sich ohne etwas schlecht fühlen und es kaum lassen können
 
 **Hinweis:** Hier geht es auch um Einsamkeit und Belastung. Wenn dich etwas davon betrifft: Hilfsangebote stehen unten in diesem Block und auf der Seite für Eltern. Eltern sollten diesen Block kennen.
+
+**Chatfragen:**
+- Was sind Companion-Apps?
+- Aber er versteht mich doch?
+- Was ist mit dem, was ich ihm erzähle?
+- Woran merke ich, dass es zu viel wird?
+- Darf ich KI trotzdem nutzen, wenn es mir schlecht geht?
+- Wo bekomme ich Hilfe?
 
 **Kurzinhalt:**
 - Companion-Apps sind KI-Chatbots, die als Freund, Partner oder Figur auftreten. Sie sind darauf ausgelegt, dass man möglichst lange und oft mit ihnen spricht. (Einschätzung)
@@ -358,7 +419,7 @@ Drei Regler 1 bis 3: Ziel klar? Hintergrund genannt? Grenzen gesetzt? Ab 7 von 9
 
 ## 12. Kernbegriffe für die Antwortprüfung
 
-**Status:** Entwurf v0.2 vom 10.12.2026, Gegenlese durch die Eltern steht aus.
+**Status:** Entwurf v0.3 vom 10.12.2026, Gegenlese durch die Eltern steht aus.
 
 **Zweck:** Nach dem Aufdecken vergleicht die App deine Antwort mit den Kernbegriffen der Lösung und gibt einen Hinweis in drei Stufen: Richtung stimmt, teilweise, kein Kernbegriff. Eine typische Fehlvorstellung wird zusätzlich benannt. Das ist ein Begriffsvergleich, keine Bedeutungsprüfung. Verneinungen („nicht X“) erkennt er nicht.
 
